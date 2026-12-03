@@ -1,0 +1,11 @@
+/* =====================================================================
+   TravelBuddy · capa «ajustes» (tarea 24). Va con js/ajustes.js.
+   Tutorial: en el primer paso no hay paso anterior, así que «Anterior» no se ve
+   (en todos los modos). ajustes.js pone [hidden] a #tutPrev cuando main.js lo desactiva.
+   Quitar el <link> de este archivo y el <script> de ajustes.js deja la app como antes.
+   ===================================================================== */
+#tutPrev[hidden]{display:none!important}
+/* Móvil real: el mapa a pantalla completa ocupa toda la pantalla, sin el marco de móvil simulado
+   (sin esquinas redondeadas ni fondo negro del marco; altura dinámica para las barras del navegador) */
+body.real .phone.full{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-height:none;background:var(--bg);box-shadow:none;border-radius:0}
+body.real .phone.full .screen{border-radius:0;height:100%}

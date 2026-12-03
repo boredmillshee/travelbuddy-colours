@@ -1,0 +1,29 @@
+/* =====================================================================
+   TravelBuddy · capa «visor3d» (encargo 02/12 noche, punto 2). Va con js/visor3d.js.
+   Solo actúa con #vp.v3-on (WebGL activo). Sin WebGL, o sin esta capa, el 3D es el de antes.
+   ===================================================================== */
+#vp.v3-on{background:#dde4e8;perspective:none;cursor:grab;touch-action:pan-y}
+[data-theme=dark] #vp.v3-on{background:#1b2235}
+#vp.v3-on .world{display:none}
+#vp.v3-on.v3-drag{cursor:grabbing}
+#vp.v3-on.v3-hot{cursor:pointer}
+.full #vp.v3-on{touch-action:none}            /* en pantalla completa, arrastrar también inclina la vista */
+.v3-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#vp.v3-on:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+/* Dónde estás (como la dirección de Street View) */
+.v3-where{position:absolute;top:.6rem;left:3.2rem;max-width:calc(100% - 4rem);display:flex;align-items:baseline;gap:.45rem;padding:.3rem .65rem;border-radius:.55rem;background:#1b2440e8;color:#fff;font-size:.8rem;line-height:1.25;pointer-events:none;box-shadow:0 1px 4px #0003}
+.v3-where b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3-where small{color:#ffc72c;font-weight:700;font-size:.72rem;white-space:nowrap}
+.full .v3-where{display:none}
+#vp:not(.v3-on) :is(.v3-where,.v3-desc){display:none}
+
+/* Descripción de lo que hay delante: para lector de pantalla (visible en modo sencillo) */
+.v3-desc{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[data-acc=sencillo] #vp.v3-on :is(.hud,.svarr){display:none}
+[data-acc=sencillo] #vp.v3-on .v3-desc{left:.7rem;right:.7rem;bottom:.7rem;width:auto;height:auto;margin:0;clip:auto;white-space:normal;background:#000c;color:#fff;border-radius:.6rem;padding:.55rem .8rem;font-size:1rem;line-height:1.35;pointer-events:none}
+/* Fila de controles bajo el 3D: en móviles estrechos los 4 botones no cabían y «Mirar der.» se salía por la derecha */
+#v3d .row.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}
+#v3d .row.ctl .btn{min-width:0;padding-inline:.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.78rem}
+[data-acc=sencillo] #v3d .row.ctl{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-acc=sencillo] #v3d .row.ctl .btn{white-space:normal!important;overflow:visible;text-overflow:clip;line-height:1.2;height:auto}

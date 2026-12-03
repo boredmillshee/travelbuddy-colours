@@ -1,0 +1,425 @@
+/* =====================================================================
+   TravelBuddy · capa «wow2» (tarea 16): la Guía como objetos reales de un viaje.
+   Se carga DESPUÉS de styles.css y wow.css. Quitar su <link> (y el <script> de
+   js/wow2.js) en index.html devuelve la Guía al estado de la tarea 15.
+   - Un objeto memorable: el pasaporte (#gHero), el único con sombra en la página.
+     Su tapa burdeos es la marca. Va compacto para que la lista asome en la primera vista.
+   - Único movimiento: el sello «Listo para volar» se estampa en la etiqueta, en la fila
+     que se acaba de marcar (donde está la persona). En el pasaporte aparece quieto.
+   - Objetos secundarios, planos: etiqueta de equipaje (#gCheck), señalética
+     (#gAir), billetes (#gHotel) y postales (#gCity).
+   - Calma: tips, datos y requisitos solo se refinan.
+   Solo colores de marca (burdeos, crema, marino) y tonos derivados.
+   ===================================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root{
+  --w2-cover:var(--brand);              /* tapa del pasaporte (el pasaporte español ES burdeos) */
+  --w2-page:#fbf5e8;                    /* página del pasaporte */
+  --w2-visa:#fffdf8;                    /* pegatina del visado */
+  --w2-guil-a:rgba(93,0,0,.075);        /* trama de seguridad (guilloché) */
+  --w2-guil-b:rgba(34,48,82,.065);
+  --w2-fold:rgba(34,48,82,.10);         /* sombra del pliegue */
+  --w2-stitch:rgba(93,0,0,.4);          /* costura del lomo */
+  --w2-ink:#7a1f2e;                     /* tinta del sello: burdeos */
+  --w2-sign:var(--navy);                /* señalética: marino */
+  --w2-sign-ink:#f6f0e2;                /* texto crema de los carteles */
+  --w2-sign-soft:rgba(246,240,226,.84);
+  --w2-sign-rule:rgba(246,240,226,.2);
+  --w2-sign-flap:#111a33;
+  --w2-cord:var(--navy);                /* cordel de la etiqueta */
+  --w2-eyelet:#e6d9bd;                  /* refuerzo del ojal */
+  --w2-stamp-m:#f1dfbd;                 /* sellos de correos: mañana, tarde, noche */
+  --w2-stamp-t:var(--brand);
+  --w2-stamp-n:var(--navy);
+  --w2-stamp-paper:#fffdf8;
+}
+[data-theme=dark]{
+  --w2-cover:#6a1826;--w2-stitch:rgba(240,168,168,.45);
+  --w2-page:#17233f;--w2-visa:#1d2b4e;
+  --w2-guil-a:rgba(240,168,168,.07);--w2-guil-b:rgba(170,179,197,.06);
+  --w2-fold:rgba(0,0,0,.32);
+  --w2-ink:#ee9ba4;
+  --w2-sign:#1f2d52;--w2-sign-flap:#0a1022;
+  --w2-cord:#aab3c5;
+  --w2-eyelet:#2e3d63;
+  --w2-stamp-m:#e9d6b0;--w2-stamp-paper:#efe6d2;
+}
+
+/* ---------- 2. Pasaporte (#gHero) ---------- */
+#gHero.gh{display:block;background:none;border:0;padding:0;margin:0 0 2.15rem;container:pp/inline-size}
+.pp{position:relative;display:grid;grid-template-columns:minmax(0,1fr);background:var(--w2-cover);padding:.42rem;border-radius:1rem;
+  box-shadow:0 1px 0 rgba(93,0,0,.12),0 22px 38px -22px rgba(34,48,82,.55)}
+[data-theme=dark] .pp{box-shadow:0 22px 38px -20px rgba(0,0,0,.8)}
+.pp-page{position:relative;min-width:0;padding:1rem 1.1rem 1.05rem;
+  background:repeating-linear-gradient(135deg,var(--w2-guil-b) 0 1px,transparent 1px 7px),var(--w2-page)}
+/* apilado (móvil): el pliegue es horizontal */
+.pp-pv{border-radius:.62rem .62rem 0 0;background:linear-gradient(180deg,transparent 86%,var(--w2-fold)),repeating-linear-gradient(135deg,var(--w2-guil-b) 0 1px,transparent 1px 7px),var(--w2-page)}
+.pp-ps{container:pps/inline-size;border-radius:0 0 .62rem .62rem;display:flex;flex-direction:column;gap:.7rem;
+  background:linear-gradient(0deg,transparent 90%,var(--w2-fold)),repeating-linear-gradient(135deg,var(--w2-guil-b) 0 1px,transparent 1px 7px),var(--w2-page)}
+/* costura del lomo */
+.pp::after{content:none;position:absolute;pointer-events:none}
+@container pp (max-width:43.99rem){ .pp-pv{border-bottom:1.5px dashed var(--w2-stitch)} }
+@container pp (min-width:44rem){
+  .pp{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}
+  .pp-pv{border-radius:.62rem 0 0 .62rem;padding:1.1rem 1.5rem 1.15rem;
+    background:linear-gradient(90deg,transparent 93%,var(--w2-fold)),repeating-linear-gradient(135deg,var(--w2-guil-b) 0 1px,transparent 1px 7px),var(--w2-page)}
+  .pp-ps{border-radius:0 .62rem .62rem 0;padding:1.1rem 1.5rem 1.15rem 1.7rem;
+    background:linear-gradient(270deg,transparent 94%,var(--w2-fold)),repeating-linear-gradient(135deg,var(--w2-guil-b) 0 1px,transparent 1px 7px),var(--w2-page)}
+  .pp::after{content:'';left:calc(.42rem + (100% - .84rem) * 1.28 / 2.28 - .75px);top:1.2rem;bottom:1.2rem;width:0;
+    border-left:1.5px dashed var(--w2-stitch)}
+}
+/* pegatina del visado: trama de seguridad en dos tintas que se cruzan */
+.pp-visa{container:visa/inline-size;position:relative;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:.45rem;padding:.75rem 1.05rem .6rem;
+  background:repeating-radial-gradient(circle at 0 110%,transparent 0 9px,var(--w2-guil-a) 9px 10px),
+             repeating-radial-gradient(circle at 105% -10%,transparent 0 9px,var(--w2-guil-b) 9px 10px),var(--w2-visa)}
+.pp-head{display:flex;justify-content:space-between;gap:1rem;margin:0;padding-bottom:.4rem;border-bottom:1px solid color-mix(in srgb,var(--w2-cover) 30%,transparent);font-size:.8rem}
+.pp-head span:first-child{font-weight:800;color:var(--accent)}
+.pp-head span:last-child{font-weight:600;color:var(--muted)}
+/* ciudad y país en una sola línea (el país se apoya en la línea base de la ciudad); sin vuelo, apilados */
+.pp-place{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7rem;margin:.55rem 0 0}
+#gHero .pp-city{margin:0;font-size:clamp(2.1rem,11cqi,3.1rem);font-weight:800;line-height:1.02;letter-spacing:-.035em;color:var(--text)}
+#gHero .pp-city--empty{font-size:clamp(1.5rem,7cqi,2rem);letter-spacing:-.02em}
+.pp-country{margin:0;font-weight:600;color:var(--muted)}
+.is-empty .pp-place{display:block}
+.is-empty .pp-country{margin-top:.3rem}
+.pp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem;margin:.8rem 0 .65rem}
+.pp-fields div{min-width:0}
+.pp-fields dt{font-size:.75rem;font-weight:600;color:var(--muted)}
+.pp-fields dd{margin:0;font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pp-iata{font-weight:600;color:var(--muted)}
+.is-empty .pp-fields dd{color:var(--muted);font-weight:600}
+/* visado ancho: la columna Titular/Vuelo es la más ancha, para que un nombre largo quepa en dos líneas */
+@container visa (min-width:27rem){ .pp-fields{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,.8fr);grid-template-rows:repeat(2,auto);grid-auto-flow:column} }
+/* visado estrecho (móvil): 3 columnas de datos más pequeños, en el mismo orden de pares (Titular/Vuelo…) */
+@container visa (max-width:26.99rem){
+  .pp-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem .7rem}
+  .pp-fields div:first-child{grid-column:1/-1}   /* el Titular, a lo ancho: un nombre largo no estira el visado */
+  .pp-fields dt{font-size:.72rem}
+  .pp-fields dd{font-size:.9rem;line-height:1.3}
+  .pp-fields .pp-iata{display:block}
+}
+/* zona de lectura mecánica (MRZ): en un visado real va en OCR-B monoespaciada; aquí es decorativa (aria-hidden) */
+.pp-mrz{display:grid;margin:0;padding-top:.45rem;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+  font:600 min(.8rem,3.25cqi)/1.35 ui-monospace,'OCR B','OCR-B',Consolas,'Courier New',monospace;letter-spacing:.06em;color:color-mix(in srgb,var(--text) 62%,transparent);overflow:hidden}
+.pp-mrz span{white-space:pre;overflow:hidden}
+/* página de sellos */
+#gHero .pp-k{margin:0;font-size:.85rem;font-weight:800;color:var(--accent)}
+.pp-prog{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1.1rem;flex:1}
+#gHero .pp-ring{position:relative;display:grid;place-items:center;width:5.6rem;height:5.6rem;border-radius:50%;background:none;transition:none}
+#gHero .pp-ring::after{content:none}
+#gHero .pp-ring.sr{position:absolute;width:1px;height:1px}
+.pp-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.pp-ring circle{fill:none;stroke:var(--w2-ink)}
+.pp-ring-bg{stroke-width:2.2;stroke-dasharray:1.5 4.2;opacity:.55}
+.pp-ring-fg{stroke-width:5.5}
+#gHero .pp-ring b{position:relative;font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--text)}
+.pp-msg{margin:0;font-size:1.05rem;font-weight:600;line-height:1.35}
+.pp-msg strong{font-weight:800}
+.pp-note{margin:.3rem 0 0;font-size:.85rem;color:var(--muted)}
+.pp-act{margin-top:auto}
+/* el sello */
+.pp-stamp{display:block;width:min(13rem,100%);height:auto;color:var(--w2-ink);transform:rotate(-7deg);opacity:.93;mix-blend-mode:multiply;
+  margin:.2rem 0 .4rem -.3rem;font-family:'Plus Jakarta Sans',system-ui,sans-serif;transform-origin:50% 55%}
+[data-theme=dark] .pp-stamp{mix-blend-mode:normal;opacity:.96}
+.pp.is-done .pp-msg{font-size:1.2rem;font-weight:800;color:var(--text)}
+.pp.is-done .pp-prog{grid-template-columns:minmax(0,12rem) minmax(0,1fr)}
+/* página de sellos estrecha (móvil o modo sencillo): el sello, pequeño y al lado del texto, ocupa el sitio del aro,
+   para que el pasaporte no crezca al llegar al 100 % ni empuje la lista bajo el dedo */
+@container pps (max-width:25.5rem){
+  .pp.is-done .pp-prog{grid-template-columns:minmax(0,7.4rem) minmax(0,1fr);gap:.8rem}
+  .pp-stamp{width:100%;margin:0}
+  .pp.is-done .pp-msg{font-size:1.05rem}
+  #gHero .pp-ring{width:4.4rem;height:4.4rem}
+  #gHero .pp-ring b{font-size:1.05rem}
+  .pp-prog{gap:.9rem}
+  .pp-msg{font-size:1rem}
+}
+
+/* ---------- 3. «Antes de salir» = etiqueta de equipaje (#gCheck) ---------- */
+[data-page=guia] .cards2:has(#gCheck){align-items:start;gap:1.2rem}
+#gCheck.panel{background:none;border:0;padding:0;border-radius:0}
+.tg{position:relative;max-width:30rem}
+.tg-body{position:relative;isolation:isolate;padding:2.75rem 1.35rem 1.3rem;--ch:2.2rem}
+/* forma de la etiqueta: esquinas superiores achaflanadas y canto con la línea del papel (drop-shadow sigue el chaflán) */
+.tg-body::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:0 0 .7rem .7rem;
+  background:linear-gradient(135deg,transparent calc(var(--ch) - 1px),var(--paper) var(--ch)) 0 0/51% 100% no-repeat,
+             linear-gradient(225deg,transparent calc(var(--ch) - 1px),var(--paper) var(--ch)) 100% 0/51% 100% no-repeat;
+  filter:drop-shadow(1px 0 0 var(--line)) drop-shadow(-1px 0 0 var(--line)) drop-shadow(0 1px 0 var(--line)) drop-shadow(0 -1px 0 var(--line))}
+/* ojal con refuerzo; el agujero muestra el fondo de la página */
+.tg-body::after{content:'';position:absolute;top:.75rem;left:50%;width:1.7rem;height:1.7rem;margin-left:-.85rem;border-radius:50%;
+  background:radial-gradient(circle,var(--bg) 0 .42rem,var(--line) .42rem calc(.42rem + 1px),var(--w2-eyelet) calc(.42rem + 1px) calc(.85rem - 1px),var(--line) calc(.85rem - 1px))}
+/* cordel: sale del ojal hacia el asa (fuera de la vista) */
+.tg-cord{position:absolute;z-index:2;left:50%;top:-2.05rem;width:7.6rem;height:4.4rem;transform:translateX(-50%);overflow:visible;pointer-events:none;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 50%);mask:linear-gradient(180deg,transparent,#000 50%)}
+.tg-cord path{fill:none;stroke:var(--w2-cord);stroke-width:3.2;stroke-linecap:round}
+/* banda con el código de destino, como en las etiquetas de facturación */
+.tg-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 -1.35rem .85rem;padding:.42rem 1.35rem;background:var(--band,var(--brand));color:#fff}
+.tg-code{font-size:2.1rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.tg-meta{display:grid;text-align:right;font-size:.82rem;font-weight:600;line-height:1.35}
+.tg-meta span:first-child{font-weight:800;letter-spacing:.02em}
+#gCheck h3{width:fit-content;margin:0 0 .45rem;font-size:1.15rem}
+/* progreso: ranuras troqueladas, una por punto (sigue siendo .bar-i con role=progressbar) */
+#gCheck .tg-bar{position:relative;height:.7rem;background:color-mix(in srgb,var(--muted) 62%,var(--paper));border:0;border-radius:.2rem}
+#gCheck .tg-bar i{background:var(--brand);border-radius:0;transition:none}
+[data-theme=dark] #gCheck .tg-bar i{background:var(--accent)}
+#gCheck .tg-bar::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100% / var(--n) - 4px),var(--paper) calc(100% / var(--n) - 4px) calc(100% / var(--n)))}
+#gCheck .tg-count{margin:.35rem 0 0}
+#gCheck .tg-g{width:fit-content;margin:.85rem 0 .05rem;font-size:.8rem;font-weight:800;color:var(--accent)}
+#gCheck .tg-list li{position:relative;padding:0;border-bottom:1px dashed color-mix(in srgb,var(--perf) 75%,transparent)}
+#gCheck .tg-list li:last-child{border-bottom:0}
+#gCheck .tg-list label{position:relative;z-index:1;display:flex;align-items:flex-start;gap:.75rem;margin:0;padding:.5rem 0;font-size:.95rem;font-weight:600;cursor:pointer;line-height:1.4}
+#gCheck .tg-list input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:1.3rem;height:1.3rem;margin:.05rem 0 0;border:2px solid var(--muted);border-radius:.22rem;background:var(--paper);cursor:pointer}
+#gCheck .tg-list input:hover{border-color:var(--accent)}
+#gCheck .tg-list input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* la marca: un visto de bolígrafo burdeos que se sale un poco de la casilla */
+#gCheck .tg-list input::after{content:'';position:absolute;left:-.1rem;top:-.42rem;width:1.55rem;height:1.55rem;background:var(--accent);opacity:0;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13.5l4.6 4.8C11.5 11.8 15.5 6.6 21 2.8'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13.5l4.6 4.8C11.5 11.8 15.5 6.6 21 2.8'/%3E%3C/svg%3E") center/contain no-repeat}
+#gCheck .tg-list input:checked{border-color:var(--accent)}
+#gCheck .tg-list input:checked::after{opacity:1}
+#gCheck .tg-list li.on span{color:var(--muted)}
+/* gesto al marcar: el visto se traza de izquierda a derecha (solo el punto recién marcado) */
+#gCheck .tg-list li.just input::after{animation:w2Tick .26s ease-out both}
+@keyframes w2Tick{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* el sello «Listo para volar» en la etiqueta: dentro de la fila marcada, a la derecha, ligeramente rotado.
+   Va POR DEBAJO del texto de las filas (las etiquetas tienen z-index 1 y un halo de papel), así que todo sigue
+   legible, y no recibe clics: la casilla, a la izquierda, se puede desmarcar.
+   --up: crece hacia arriba desde la fila (fila en la mitad baja de la pantalla); --down: hacia abajo. */
+#gCheck .tg-list li:has(.tg-stamp) span,#gCheck .tg-list li:has(.tg-stamp)+li span,#gCheck .tg-list li:has(+li .tg-stamp) span{
+  text-shadow:0 0 2px var(--paper),0 0 2px var(--paper),0 0 4px var(--paper)}
+.tg-stamp{position:absolute;right:.1rem;z-index:0;width:min(9.6rem,40%);height:auto;color:var(--w2-ink);opacity:.84;mix-blend-mode:multiply;
+  pointer-events:none;transform:rotate(-7deg);transform-origin:60% 50%;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.tg-stamp--up{bottom:.15rem}
+.tg-stamp--down{top:.15rem}
+[data-theme=dark] .tg-stamp{mix-blend-mode:normal;opacity:.8}
+/* único movimiento de la Guía: 0,5 s, solo al llegar al 100 % por una acción */
+.tg-stamp.is-new{animation:w2Stamp .5s cubic-bezier(.25,.6,.3,1) both}
+@keyframes w2Stamp{
+  0%{opacity:0;transform:rotate(-12deg) scale(1.45)}
+  55%{opacity:.84;transform:rotate(-7deg) scale(.96)}
+  78%{transform:rotate(-7deg) scale(1.02)}
+  100%{opacity:.84;transform:rotate(-7deg) scale(1)}
+}
+
+/* ---------- 4. «En el aeropuerto» = señalética de terminal (#gAir) ---------- */
+#gAir.panel{background:var(--w2-sign);color:var(--w2-sign-ink);border:0;border-radius:.5rem;padding:1.15rem 1.3rem 1.3rem;
+  box-shadow:inset 0 0 0 .32rem var(--w2-sign),inset 0 0 0 calc(.32rem + 1.5px) var(--w2-sign-rule)}
+#gAir .ap-h{margin:0;padding:.15rem .1rem .75rem;font-size:1.15rem;color:var(--w2-sign-ink);border-bottom:1.5px solid var(--w2-sign-rule)}
+#gAir .ap{list-style:none;margin:0 0 1.1rem;padding:0}
+#gAir .ap li{display:grid;grid-template-columns:2.9rem minmax(0,1fr) auto;align-items:center;gap:.95rem;padding:.85rem .1rem;border-bottom:1px solid var(--w2-sign-rule)}
+#gAir .ap-tile{position:relative;display:grid;place-items:center;width:2.9rem;height:2.9rem;border-radius:.4rem;background:var(--w2-sign-ink);color:var(--navy);font-size:1.35rem}
+/* la secuencia se encadena de un cartel al siguiente */
+#gAir .ap li:not(:last-child) .ap-tile::after{content:'';position:absolute;left:50%;top:100%;height:calc(1.7rem + 1px);margin-left:-1px;border-left:2px dotted var(--w2-sign-soft)}
+#gAir .ap-ico{width:1.8rem;height:1.8rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#gAir .ap-ico .fill,#gAir .ap-arrow .fill{fill:currentColor;stroke:none}
+#gAir .ap-txt strong{display:block;width:fit-content;font-size:1.05rem;font-weight:800;color:var(--w2-sign-ink);line-height:1.3}
+#gAir .ap-txt span{display:block;font-size:.85rem;color:var(--w2-sign-soft);line-height:1.45;margin-top:.1rem}
+#gAir .ap-arrow{width:1.55rem;height:1.55rem;color:var(--w2-sign-ink)}
+#gAir .ap-gate{display:grid;justify-items:end;gap:.2rem}
+#gAir .ap-gk{font-size:.72rem;font-weight:600;color:var(--w2-sign-soft)}
+#gAir .ap-gate .flaps{font-size:1.15rem}
+#gAir .ap-gate .flap{background:var(--w2-sign-flap);color:var(--w2-sign-ink)}
+#gAir .ap-btn{background:var(--w2-sign-ink);border-color:var(--w2-sign-ink);color:var(--navy)}
+#gAir :focus-visible{outline-color:var(--w2-sign-ink)}
+
+/* ---------- 5. «Hasta tu hotel» = billetes con troquel (#gHotel) ---------- */
+.tk{min-width:0}
+.tk-in{--stub:5rem;--n:.62rem;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);height:100%;
+  background:var(--paper);border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+/* muescas del troquel arriba y abajo de la línea perforada */
+.tk-in::after{content:'';position:absolute;top:-1px;bottom:-1px;right:calc(var(--stub) - var(--n));width:calc(var(--n) * 2);pointer-events:none;
+  background:radial-gradient(circle at 50% 0,var(--bg) calc(var(--n) - 1px),var(--line) calc(var(--n) - 1px) var(--n),transparent calc(var(--n) + .5px)),
+             radial-gradient(circle at 50% 100%,var(--bg) calc(var(--n) - 1px),var(--line) calc(var(--n) - 1px) var(--n),transparent calc(var(--n) + .5px))}
+.tk-main{display:grid;align-content:start;gap:.3rem;padding:1rem 1.1rem 1.1rem}
+.tk-k{margin:0;font-size:.78rem;font-weight:600;color:var(--muted)}
+#gHotel .tk-t{margin:0;font-size:1.05rem;font-weight:800;line-height:1.3}
+.tk-d{margin:0;font-size:.85rem;color:var(--muted)}
+.tk-stub{position:relative;display:grid;align-content:center;justify-items:center;gap:.15rem;background:var(--stub);padding:.8rem .4rem;text-align:center}
+.tk-stub::before{content:'';position:absolute;left:-1.5px;top:calc(var(--n) + .2rem);bottom:calc(var(--n) + .2rem);width:3px;
+  background:radial-gradient(circle,var(--perf) 1.25px,transparent 1.6px) 50% 0/3px 8px repeat-y}
+.tk-ico{width:2.1rem;height:2.1rem;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tk-stub span{font-size:.8rem;font-weight:800}
+.tk-stub small{font-size:.7rem;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.tk--empty,.pc--empty{max-width:26rem}
+.tk--empty .tk-in{background:transparent;border-style:dashed}
+.tk--empty .tk-stub{background:transparent;color:var(--muted)}
+
+/* ---------- 6. «Por la ciudad» = postales (#gCity) ---------- */
+.pc{container:pc/inline-size;min-width:0}
+.pc-in{position:relative;height:100%;min-height:11.5rem;padding:1rem 1.05rem 1.05rem;border:1px solid var(--line);border-radius:.3rem;
+  background:linear-gradient(var(--paper),var(--paper))}
+.pc-msg{display:grid;align-content:start;gap:.3rem}
+.pc-k{margin:0;font-size:.8rem;font-weight:800;color:var(--accent)}
+#gCity .pc-t{margin:0;font-size:1.05rem;font-weight:800;line-height:1.3}
+.pc-d{margin:0;font-size:.85rem;color:var(--muted)}
+.pc-dur{margin:.2rem 0 0;font-size:.8rem;font-weight:600;color:var(--muted)}
+/* estrecha (móvil): el sello flota arriba a la derecha y el texto lo rodea */
+.pc-addr{position:relative;float:right;width:64px;height:72px;margin:0 0 .4rem .7rem}
+/* el canto del sello (papel blanco sobre papel crema) se marca con una sombra mínima que sigue el troquel */
+.pc-sw{display:block;width:64px;filter:drop-shadow(0 0 .6px rgba(34,48,82,.55)) drop-shadow(0 1px 1.5px rgba(34,48,82,.16))}
+[data-theme=dark] .pc-sw{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.pc-lines{display:none}
+/* sello de correos dentado: margen de papel y troquel con agujeros reales (máscara) */
+.pc-stamp{position:relative;display:grid;place-items:center;align-content:center;gap:.1rem;width:64px;height:72px;padding:5px;box-sizing:border-box;
+  background:linear-gradient(var(--k,var(--w2-stamp-m)),var(--k,var(--w2-stamp-m))) content-box,var(--w2-stamp-paper);color:var(--ki,var(--brand));
+  -webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 6px) calc(100% - 6px) no-repeat,radial-gradient(circle,#0000 2.2px,#000 2.6px) -4px -4px/8px 8px;
+          mask:linear-gradient(#000 0 0) center/calc(100% - 6px) calc(100% - 6px) no-repeat,radial-gradient(circle,#0000 2.2px,#000 2.6px) -4px -4px/8px 8px}
+.pc[data-t=t]{--k:var(--w2-stamp-t);--ki:#f6f0e2}
+.pc[data-t=n]{--k:var(--w2-stamp-n);--ki:#f6f0e2}
+.pc-stamp svg{width:30px;height:33px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pc-stamp small{font-size:7.5px;letter-spacing:.02em;font-weight:800;line-height:1}
+/* matasellos: tinta burdeos, encima del sello */
+.pc-mark{position:absolute;left:-.9rem;top:2.6rem;width:5rem;height:auto;overflow:visible;color:var(--w2-ink);opacity:.72;mix-blend-mode:multiply;pointer-events:none}
+[data-theme=dark] .pc-mark{mix-blend-mode:normal;opacity:.8}
+.pc-mark circle,.pc-mark path{fill:none;stroke:currentColor;stroke-width:1.4}
+.pc-mark text{fill:currentColor;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.pc--empty .pc-in{background:transparent;border-style:dashed}
+.pc--empty .pc-sw{filter:none}
+.pc--empty .pc-stamp{opacity:.35;background:transparent;border:1.5px dashed var(--muted);-webkit-mask:none;mask:none}
+/* ancha (PC): reverso de postal de verdad, mensaje a la izquierda y dirección a la derecha */
+@container pc (min-width:19rem){
+  .pc-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem}
+  .pc-msg{grid-column:1;grid-row:1}
+  .pc-addr{grid-column:2;grid-row:1;float:none;width:auto;height:auto;margin:0;padding-left:1rem;border-left:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;justify-items:end}
+  .pc-lines{display:grid;align-content:end;gap:1.35rem;width:100%;padding-bottom:.35rem}
+  .pc-lines i{display:block;border-bottom:1px solid var(--line)}
+  .pc-mark{left:auto;right:-.95rem;top:2.45rem;width:6.4rem}
+}
+
+/* ---------- 7. Calma: tips, datos y requisitos (solo se refinan) ---------- */
+#gFacts .ficha{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.2rem}
+#gFacts .ficha div{background:none;border:0;border-top:1px dashed var(--perf);border-radius:0;padding:.6rem .1rem;font-weight:600}
+#gFacts .ficha b{font-size:.75rem;font-weight:600}
+#gReq summary{list-style:none;display:flex;align-items:center;gap:.6rem}
+#gReq summary::-webkit-details-marker{display:none}
+#gReq summary::before{content:'';flex:none;width:.5rem;height:.5rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg);margin:0 .15rem 0 .05rem}
+#gReq details[open] summary::before{transform:rotate(45deg)}
+#gTips .tcard .tp{font-size:.8rem;font-weight:600;color:var(--muted)}
+
+/* ---------- 8. Vista móvil (📱) y móvil real ---------- */
+body.mview #gHero.gh{margin-bottom:2.15rem}
+body.mview .pp-page{padding:.8rem .85rem .85rem}
+body.mview .pp-visa{padding:.65rem .75rem .6rem}
+body.mview .tg-body{padding:2.7rem 1.05rem 1.1rem}
+body.mview .tg-head{margin-inline:-1.05rem;padding-inline:1.05rem}
+body.mview .tg{max-width:none}
+body.mview #gAir.panel{padding:1rem 1rem 1.1rem}
+body.mview #gAir .ap li{gap:.75rem;grid-template-columns:2.6rem minmax(0,1fr) auto}
+body.mview #gAir .ap-tile{width:2.6rem;height:2.6rem}
+body.mview #gHotel>.tk,body.mview #gCity>.pc{flex-basis:80%}
+body.mview #gCheck .tg-list label{font-size:.92rem}
+
+/* ---------- 9. Modos: sencillo, movimiento reducido y colores forzados ---------- */
+/* la zona de lectura mecánica es decorativa: fuera en modo sencillo y en el visado estrecho (móvil) */
+[data-acc=sencillo] .pp-mrz,[data-acc=sencillo] .pc-mark{display:none}
+@container pp (max-width:43.99rem){ .pp-mrz{display:none} .pp-fields{margin-bottom:.1rem} }
+[data-acc=sencillo] .tg-stamp.is-new,[data-acc=sencillo] #gCheck .tg-list li.just input::after{animation:none}
+[data-acc=sencillo] .pp-fields dt,[data-acc=sencillo] .tk-k{color:var(--text)}
+[data-acc=sencillo] #gCheck .tg-list li.on span{color:var(--text)}
+@media(prefers-reduced-motion:reduce){
+  .tg-stamp.is-new,#gCheck .tg-list li.just input::after{animation:none}
+}
+@media(forced-colors:active){
+  .pp,.pp-visa,#gAir.panel,.tk-in,.pc-in{border:2px solid CanvasText}
+  .tg-body{border:2px solid CanvasText}
+  #gCheck .tg-list input{appearance:auto;-webkit-appearance:auto}
+  #gCheck .tg-list input::after{content:none}
+  /* el sello y el matasellos en CanvasText y sin «multiply» (sobre un fondo negro lo volvería invisible) */
+  .pp-stamp,.tg-stamp,.pc-mark{color:CanvasText;mix-blend-mode:normal;opacity:1}
+  #gCheck .tg-bar{border:1px solid CanvasText}
+}
+
+/* =====================================================================
+   10. Tarea 25 · «Tus cosas» en la etiqueta de equipaje (#gCheck)
+   El campo es una línea para escribir a mano, como las de «Nombre / Dirección» de una etiqueta real.
+   ===================================================================== */
+/* base (también sin la etiqueta de wow2): fila propia con «Quitar» y formulario */
+#gCheck .ck-own{display:flex;align-items:flex-start;gap:.5rem}
+#gCheck .ck-own label{flex:1;min-width:0}
+.ck-del{flex:none;display:grid;place-items:center;width:2rem;height:2rem;margin:.2rem -.35rem 0 0;padding:0;border:0;border-radius:.3rem;background:none;color:var(--muted);font:700 .9rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.ck-del svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.ck-del:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.ck-add{margin:.8rem 0 0;padding-top:.8rem;border-top:1px dashed var(--perf,var(--line))}
+.ck-lbl{display:block;font-size:.85rem;font-weight:700;margin-bottom:.15rem}
+.ck-row{display:flex;align-items:flex-end;gap:.6rem}
+input.ck-in{flex:1;width:auto;min-width:0;padding:.45rem .1rem .35rem;border:0;border-bottom:1.5px solid var(--muted);border-radius:0;background:transparent;color:var(--text);font:600 .95rem 'Plus Jakarta Sans',sans-serif}
+.ck-in:hover{border-bottom-color:var(--accent)}
+.ck-in:focus{border-bottom-color:var(--accent)}
+.ck-in[aria-invalid=true]{border-bottom-color:#b00020}
+[data-theme=dark] .ck-in[aria-invalid=true]{border-bottom-color:#ff9aa8}
+.ck-go{flex:none}
+.ck-hint{margin:.4rem 0 0;font-size:.78rem}
+.ck-err{margin:.15rem 0 0;font-size:.82rem;font-weight:600}
+.ck-err:empty{min-height:0}
+/* en la etiqueta: misma fila que los puntos de GL, con la cruz a la derecha (por encima del sello, que no recibe clics) */
+#gCheck .tg-own li{display:flex;align-items:flex-start;gap:.35rem}
+#gCheck .tg-own label{flex:1;min-width:0}
+#gCheck .tg-own label span{overflow-wrap:anywhere}
+#gCheck .tg-own .ck-del{position:relative;z-index:1;margin-top:.22rem}
+/* el sello no tapa la cruz de «Quitar»: en una fila propia se estampa a su izquierda */
+#gCheck .tg-own .tg-stamp{right:2.3rem}
+#gCheck .tg-paper .ck-add{margin-top:.55rem}
+
+/* sencillo: lo mismo, grande y sin trucos (la línea de escribir pasa a caja con borde) */
+[data-acc=sencillo] .s-row{display:flex;align-items:stretch;gap:.6rem}
+[data-acc=sencillo] .s-row .s-check{flex:1;min-width:0}
+[data-acc=sencillo] .s-row .s-check span{overflow-wrap:anywhere}
+[data-acc=sencillo] .s-del{flex:none;width:auto;height:auto;min-height:3rem;margin:.6rem 0;padding:0 1rem;font-size:1rem;border:2px solid var(--accent);color:var(--accent);border-radius:.7rem;background:none}
+[data-acc=sencillo] .ck-add{margin-top:1.1rem;padding-top:1rem;border-top:2px solid var(--line)}
+[data-acc=sencillo] .ck-lbl{font-size:1.1rem;font-weight:800;margin-bottom:.4rem}
+[data-acc=sencillo] .ck-row{flex-wrap:wrap;align-items:stretch}
+[data-acc=sencillo] .ck-in{flex:1 1 12rem;min-height:3rem;padding:.5rem .8rem;border:2px solid var(--muted);border-radius:.7rem;background:var(--card);font-size:1.1rem}
+[data-acc=sencillo] .ck-go{min-height:3rem;padding:0 1.4rem;font-size:1.05rem}
+[data-acc=sencillo] .ck-hint,[data-acc=sencillo] .ck-err{font-size:1rem}
+[data-acc=sencillo] .ck-hint{color:var(--text)}
+
+/* =====================================================================
+   11. Tarea 25 · Tips como fichas de guía de viaje (#gTips.w2-tips; wow2.js pone la clase fuera de sencillo)
+   Papel crema plano, como billetes y postales; categoría en burdeos con pictograma de línea (como la señalética);
+   pie con perforado (fuente + «Guardar»). Un solo detalle: guardar pone un marcapáginas burdeos en la ficha.
+   Vídeo: pantalla marino tranquila, sin degradado. Nada se mueve al pasar el ratón.
+   ===================================================================== */
+#gTips.w2-tips{align-items:stretch;gap:1rem}
+#gTips.w2-tips .tcard{position:relative;display:grid;grid-template-rows:auto auto auto 1fr;grid-auto-rows:auto;align-content:stretch;gap:.45rem;
+  padding:1rem 1.05rem .75rem;background:var(--paper);border:1px solid var(--line);border-radius:.35rem;box-shadow:none;transform:none}
+#gTips.w2-tips .tcard:hover{transform:none;box-shadow:none;border-color:var(--line)}
+#gTips.w2-tips .tc-cat{display:flex;align-items:center;gap:.45rem;padding-right:1.4rem;font-size:.8rem;font-weight:800;color:var(--accent);line-height:1.2}
+#gTips.w2-tips .tc-ico{flex:none;width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#gTips.w2-tips .tcard>b{font-size:1rem;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+#gTips.w2-tips .tcard>p{font-size:.875rem;line-height:1.5;align-self:start}
+#gTips.w2-tips .tl{align-self:start;list-style:none;margin:.05rem 0 0;padding:0;display:grid;gap:.2rem;font-size:.84rem;color:var(--text)}
+#gTips.w2-tips .tl li{position:relative;padding-left:.95rem;line-height:1.4}
+#gTips.w2-tips .tl li::before{content:'';position:absolute;left:0;top:.62em;width:.45rem;height:2px;background:var(--accent);opacity:.7}
+/* pie: perforado como el talón de un billete; fuente a la izquierda, «Guardar» a la derecha */
+#gTips.w2-tips .tc-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem .6rem;margin-top:.3rem;padding-top:.6rem;border-top:1px dashed var(--perf)}
+#gTips.w2-tips .tsrc{margin:0;font-size:.78rem;min-width:0}
+#gTips.w2-tips .favb{display:inline-flex;align-items:center;gap:.35rem;margin-left:auto;min-height:2rem;padding:.25rem .65rem .25rem .5rem;border:1px solid var(--line);border-radius:.35rem;background:none;color:var(--text);font:700 .8rem 'Plus Jakarta Sans',sans-serif;transform:none}
+#gTips.w2-tips .favb:hover{border-color:var(--accent);color:var(--accent)}
+#gTips.w2-tips .tc-rib{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+#gTips.w2-tips .favb[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent)}
+#gTips.w2-tips .favb[aria-pressed=true] .tc-rib{fill:currentColor}
+/* la ficha guardada: cinta de marcapáginas que asoma por arriba (decorativa; el estado lo dice el botón) */
+#gTips.w2-tips .tcard.is-fav::before{content:'';position:absolute;z-index:2;top:-1px;right:1rem;width:.8rem;height:1.55rem;background:var(--brand);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+[data-theme=dark] #gTips.w2-tips .tcard.is-fav::before{background:var(--accent)}
+/* vídeo: pantalla marino con trama de puntos muy suave, como un panel apagado */
+#gTips.w2-tips .vcard{border-radius:.25rem;background:var(--navy) radial-gradient(rgba(246,240,226,.09) 1px,transparent 1.3px) 0 0/9px 9px}
+[data-theme=dark] #gTips.w2-tips .vcard{background-color:var(--w2-sign-flap)}
+#gTips.w2-tips .vplay{display:grid;place-items:center;width:2.9rem;height:2.9rem;border:2px solid var(--w2-sign-ink);background:transparent;color:var(--w2-sign-ink);transition:background .15s;transform:none}
+#gTips.w2-tips .vplay:hover{background:rgba(246,240,226,.14);transform:none}
+#gTips.w2-tips .vplay svg{width:1.9rem;height:1.9rem;margin-left:.1rem;fill:currentColor}
+#gTips.w2-tips .vplay:focus-visible{outline:3px solid var(--w2-sign-ink);outline-offset:3px}
+#gTips.w2-tips .vdur{right:.55rem;bottom:.5rem;padding:.05rem .4rem;border:1px solid var(--w2-sign-rule);border-radius:.2rem;background:var(--w2-sign-flap);color:var(--w2-sign-ink);font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
+#gTips.w2-tips .vmiss{color:var(--w2-sign-ink);font-size:.85rem;font-weight:600}
+/* vista 📱 y móvil: carrusel como billetes y postales (80 %), pantalla de vídeo más baja */
+body.mview #gTips.w2-tips{gap:.6rem}
+body.mview #gTips.w2-tips>.tcard{flex-basis:80%;padding:.9rem .95rem .7rem}
+body.mview #gTips.w2-tips .vcard{aspect-ratio:16/8}
+@media(prefers-reduced-motion:reduce){#gTips.w2-tips .vplay{transition:none}}
+@media(forced-colors:active){
+  #gTips.w2-tips .tcard{border:2px solid CanvasText}
+  #gTips.w2-tips .tcard.is-fav::before{background:CanvasText}
+  #gTips.w2-tips .vcard{border:1px solid CanvasText}
+  #gCheck .ck-in,.ck-in{border-bottom:2px solid CanvasText}
+}

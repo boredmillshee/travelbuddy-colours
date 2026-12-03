@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5d0000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TravelBuddy">
+<title>TravelBuddy · Your travel companion</title>
+<meta name="description" content="TravelBuddy: guías, asistencia de vuelo, mapa del aeropuerto, seguimiento familiar y comunidad de viajeros.">
+<meta property="og:title" content="TravelBuddy · Your travel companion">
+<meta property="og:description" content="Tu asistente de viaje: desde el aeropuerto hasta tu destino.">
+<meta property="og:type" content="website">
+<!-- PROVISIONAL: añade og:image y og:url cuando tengáis dominio -->
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem('tb_theme')}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+document.documentElement.dataset.theme=t;
+var c;try{c=localStorage.getItem('tb_palette')}catch(e){}
+document.documentElement.dataset.palette=/^(clasico|sky|matcha)$/.test(c)?c:'clasico'})();</script>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/wow.css">
+<link rel="stylesheet" href="css/wow2.css">
+<link rel="stylesheet" href="css/wow3.css">
+<link rel="stylesheet" href="css/mapa.css">
+<link rel="stylesheet" href="css/visor3d.css">
+<link rel="stylesheet" href="css/social.css">
+<link rel="stylesheet" href="css/perfil.css">
+<link rel="stylesheet" href="css/ajustes.css">
+<link rel="stylesheet" href="css/devtools.css">
+<link rel="stylesheet" href="css/vuelosreales.css">
+<link rel="stylesheet" href="css/sencillo.css">
+<link rel="stylesheet" href="css/llegada.css">
+<link rel="stylesheet" href="css/colores.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></symbol>
+<symbol id="i-explore" viewBox="0 0 24 24"><path d="M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z"/></symbol>
+<symbol id="i-flight" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
+<symbol id="i-groups" viewBox="0 0 24 24"><path d="M12 12.75c1.63 0 3.07.39 4.24.9 1.08.48 1.76 1.56 1.76 2.73V18H6v-1.61c0-1.18.68-2.26 1.76-2.73 1.17-.52 2.61-.91 4.24-.91zM4 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm1.13 1.1c-.37-.06-.74-.1-1.13-.1-.99 0-1.93.21-2.78.58A2.01 2.01 0 0 0 0 16.43V18h4.5v-1.61c0-.83.23-1.61.63-2.29zM20 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 3.43c0-.81-.48-1.53-1.22-1.85A6.95 6.95 0 0 0 20 14c-.39 0-.76.04-1.13.1.4.68.63 1.46.63 2.29V18H24v-1.57zM12 6c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div id="auth" class="authwrap">
+  <section class="authbox" aria-labelledby="authT">
+    <div class="brand"><img class="logo-img" src="assets/logo.png" alt="Logo de TravelBuddy" width="34" height="48"><div><b>TravelBuddy</b><small>YOUR TRAVEL COMPANION</small></div></div>
+    <h1 id="authT">Tu viaje, más sencillo</h1>
+    <p class="muted">Crea tu cuenta para probar la demo.</p>
+    <p class="warn" id="authNote" role="status" hidden></p>
+    <p class="warn" role="note">Demo: no uses contraseñas reales.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabReg" aria-selected="true">Registrarme</button>
+      <button role="tab" id="tabLog" aria-selected="false" tabindex="-1">Iniciar sesión</button>
+    </div>
+    <form id="formReg" novalidate>
+      <label>Nombre<input name="name" autocomplete="name"></label><small class="err" data-for="name"></small>
+      <label>Correo<input name="email" type="email" autocomplete="email"></label><small class="err" data-for="email"></small>
+      <label>Contraseña (mín. 8)<input name="pass" type="password" autocomplete="new-password"></label><small class="err" data-for="pass"></small>
+      <label>Repite la contraseña<input name="pass2" type="password" autocomplete="new-password"></label><small class="err" data-for="pass2"></small>
+      <button class="btn full" type="submit">Crear cuenta</button>
+    </form>
+    <form id="formLog" hidden novalidate>
+      <label>Correo<input name="email" type="email" autocomplete="email"></label>
+      <label>Contraseña<input name="pass" type="password" autocomplete="current-password"></label>
+      <small class="err" data-for="login" role="alert"></small>
+      <button class="btn full" type="submit">Entrar</button>
+    </form>
+  </section>
+</div>
+
+<div id="shell" class="shell" hidden>
+  <div class="mstatus" aria-hidden="true"><span>9:41</span><i></i><span>5G ▂▄▆ ▮</span></div>
+  <aside class="side">
+    <div class="brand"><img class="logo-img" src="assets/logo.png" alt="Logo de TravelBuddy" width="34" height="48"><div><b>TravelBuddy</b><small>YOUR TRAVEL COMPANION</small></div></div>
+    <nav aria-label="Menú principal">
+      <button data-go="home" class="on"><span class="nv"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span><span class="nl">Inicio</span></button>
+      <button data-go="guia"><span class="nv"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="nl">Guía</span></button>
+      <button data-go="viaje"><span class="nv"><svg class="ic" aria-hidden="true"><use href="#i-flight"/></svg></span><span class="nl">Mi viaje</span></button>
+      <button data-go="mapa"><span class="nv"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><span class="nl">Mapa</span></button>
+      <button data-go="social"><span class="nv"><svg class="ic" aria-hidden="true"><use href="#i-groups"/></svg></span><span class="nl">Social</span></button>
+      <button data-go="perfil"><span class="nv"><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg></span><span class="nl">Perfil</span></button>
+    </nav>
+    <div class="sidecard"><span class="big">✦</span><b>Tu viaje, más sencillo</b><p>Guías, asistencia y experiencias para disfrutar cada destino.</p></div>
+  </aside>
+
+  <main id="main" class="main">
+    <header class="bar">
+      <div><small class="kicker">TU COMPAÑERO DE VIAJE</small><h1 id="hola">Hola, viajero</h1><p class="muted">Todo lo que necesitas para tu próximo viaje, en un solo lugar.</p></div>
+      <div class="tools"><button id="themeBtn" class="sq" type="button" aria-label="Cambiar tema">◐</button><button id="viewBtn" class="sq" type="button" aria-pressed="false" aria-label="Cambiar a vista de móvil" title="Vista móvil">📱</button><button id="bellBtn" class="sq" type="button" aria-label="Notificaciones" aria-expanded="false" aria-controls="notif" title="Notificaciones"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><i class="dot"></i></button><button id="cfgBtn" class="sq" type="button" data-go="config" aria-label="Configuración" title="Configuración"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></button><span id="avatar" class="avatar" aria-hidden="true">TB</span></div>
+      <div class="notif" id="notif" role="region" aria-label="Notificaciones" hidden></div>
+    </header>
+
+    <section data-page="home">
+      <p class="hint">Pulsa un icono de abajo para empezar. Prueba con «Mi viaje».</p>
+      <div class="mob-only" id="mobTop"></div>
+      <div class="hero" id="heroBox">
+        <div class="hero-t">
+          <span class="chip">✦ DESCUBRE TRAVELBUDDY</span>
+          <h2>Tu próximo viaje empieza aquí.</h2>
+          <p>Organiza, descubre y disfruta. Te acompañamos en cada etapa de tu aventura, desde el aeropuerto hasta tu destino.</p>
+          <div class="row"><button class="btn white" data-go="guia">Explorar guía →</button><button class="btn outline" data-go="viaje">Ver mi viaje</button></div>
+        </div>
+        <div class="hero-img" role="img" aria-label="Ilustración de un destino de viaje"><span class="tag">PARÍS · FRANCIA</span></div>
+      </div>
+      <article class="panel nextf" id="nextF"></article>
+      <div class="mob-only" id="mobSvc"></div>
+      <h3 class="sub">Explora TravelBuddy</h3><p class="muted hm">Todo lo que necesitas para viajar con tranquilidad.</p>
+      <div class="cards4">
+        <button class="mini" data-go="guia"><i><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></i><b>Guía de viaje <em>↗</em></b><span>Aeropuertos, hoteles, documentación y destinos.</span></button>
+        <button class="mini" data-go="viaje"><i><svg class="ic" aria-hidden="true"><use href="#i-flight"/></svg></i><b>Mi viaje <em>↗</em></b><span>Vuelo, avión, itinerario y seguimiento familiar.</span></button>
+        <button class="mini" data-go="mapa"><i><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></i><b>Mapa <em>↗</em></b><span>Recorre el aeropuerto en 2D y en 3D.</span></button>
+        <button class="mini" data-go="social"><i><svg class="ic" aria-hidden="true"><use href="#i-groups"/></svg></i><b>Social <em>↗</em></b><span>Foro, títulos y tu mapamundi.</span></button>
+      </div>
+      <div class="mob-only" id="mobBot"></div>
+    </section>
+
+    <section data-page="guia" hidden>
+      <p class="hint">Marca cada punto de la lista cuando lo tengas preparado.</p>
+      <article class="panel gh" id="gHero"></article>
+      <div class="cards2"><article class="panel" id="gCheck"></article><article class="panel" id="gAir"></article></div>
+      <h3 class="sub">Hasta tu hotel</h3><div class="cards4" id="gHotel"></div>
+      <h3 class="sub">Por la ciudad</h3><div class="cards4" id="gCity"></div>
+      <h3 class="sub">Tips de TravelBuddy</h3><p class="muted">Los consejos que recomendamos a quienes viajan con nosotros: vídeos, textos y trucos.</p>
+      <div class="fc" id="tChips" role="group" aria-label="Filtrar tips"></div><div class="cards4 tips" id="gTips"></div>
+      <div class="cards2" style="margin-top:1rem"><article class="panel" id="gFacts"></article><article class="panel" id="gReq"></article></div>
+    </section>
+
+    <section data-page="viaje" hidden>
+      <p class="hint">Paso 1: escribe tu número de vuelo (por ejemplo TB1234). Paso 2: pulsa «Buscar».</p>
+      <article class="panel" id="flightSearch">
+        <h3>Introduce tu número de vuelo</h3>
+        <form id="flightForm" class="row" novalidate>
+          <input id="flightNo" aria-label="Número de vuelo" placeholder="Ej.: TB1234" autocomplete="off">
+          <button class="btn" type="submit">Buscar</button>
+        </form>
+        <p class="muted sm">Vuelo de demostración, datos ficticios. Prueba TB1234 o TB2026.</p>
+        <p id="flightErr" class="err" role="alert"></p>
+      </article>
+      <div id="flightOut" hidden aria-live="polite">
+        <article class="panel"><div class="ficha" id="ficha"></div>
+          <button class="btn sm outline" id="detBtn" type="button" aria-expanded="false" aria-controls="det">Detalles de la aeronave</button>
+          <div id="det" class="ficha det" hidden></div></article>
+        <div class="cards2">
+          <article class="panel"><h3>Seguimiento en tiempo real</h3><ol class="timeline" id="timeline"></ol><p id="family" class="famsg"></p></article>
+          <article class="panel"><h3>Itinerario del viaje</h3>
+            <div class="row"><button class="btn sm" id="aiBtn" type="button">Generar con IA (simulado)</button></div>
+            <div id="itin" aria-live="polite"></div>
+            <form id="itinForm" class="row"><select id="itinB" aria-label="Momento del día"><option>Mañana</option><option>Tarde</option><option>Noche</option></select><input id="itinIn" aria-label="Añadir actividad" placeholder="Añadir actividad a mano"><button class="btn sm outline" type="submit">Añadir</button></form></article>
+        </div>
+        <div class="rmrow"><button class="btn outline" id="rmFlight" type="button">Quitar vuelo</button><p class="muted sm">Al quitarlo volverás a ver el buscador y se borrará el vuelo de tu Inicio.</p></div>
+      </div>
+    </section>
+
+    <section data-page="mapa" hidden>
+      <p class="hint">Elige un punto de tu recorrido para ver cómo llegar a tu puerta.</p>
+      <div class="phone"><span class="notch"></span>
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><span>5G ▂▄▆ ▮</span></div>
+          <div class="apph"><img class="logo-img" src="assets/logo.png" alt="" width="22" height="31"><b>Mapa del aeropuerto</b></div>
+      <div id="notes" class="notes" role="status" aria-live="polite"></div>
+      <div class="infobar" id="info"></div>
+      <div class="row seg" role="group" aria-label="Tipo de mapa">
+        <button class="btn sm" id="b2d" aria-pressed="true">Mapa 2D</button><button class="btn sm outline" id="b3d" aria-pressed="false">Vista 3D interior</button>
+      </div>
+      <article class="panel mapwrap" id="v2d">
+        <svg id="plan" viewBox="0 0 330 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plano del aeropuerto con tu ruta hasta la puerta"></svg>
+        <div class="mapui top"><div class="search" role="search"><span aria-hidden="true">🔍</span><input id="msearch" type="search" placeholder="Buscar en el aeropuerto" aria-label="Buscar en el aeropuerto"></div><div class="chips" id="chips" role="group" aria-label="Filtrar servicios"></div></div>
+        <button class="exp" type="button" aria-label="Ampliar a pantalla completa">⤢</button>
+        <div class="zoom"><button id="zin" type="button" aria-label="Acercar">+</button><button id="zout" type="button" aria-label="Alejar">−</button></div>
+        <div class="sheet" id="sheet"></div>
+      </article>
+      <article class="panel" id="v3d" hidden>
+        <div class="vp" id="vp" tabindex="0" role="application" aria-label="Vista 3D del interior del aeropuerto. Flechas arriba y abajo para avanzar, izquierda y derecha para girar."><div class="world" id="world"></div><div class="hud" id="hud"></div><button class="svbk" id="bck" type="button" aria-label="Retroceder al punto anterior">▼</button><button class="svarr" id="fwd" type="button" aria-label="Avanzar al siguiente punto">▲</button><button class="cmp" id="cmp" type="button" aria-label="Centrar la vista">N</button></div>
+        <button class="exp" type="button" aria-label="Ampliar a pantalla completa">⤢</button>
+        <div class="row ctl"><button class="btn sm outline" id="tl">⟲ Mirar izq.</button><button class="btn sm" id="tf">▲ Avanzar</button><button class="btn sm outline" id="tb">▼ Retroceder</button><button class="btn sm outline" id="tr">Mirar der. ⟳</button></div>
+      </article>
+      <h3 class="sub">Tu recorrido</h3><ol class="steps" id="steps"></ol>
+    
+          <div class="imm" id="imm">
+            <div class="ih"><button id="iback" type="button" aria-label="Salir de pantalla completa">‹</button><b>Travel<span>Buddy</span></b><button class="bell" type="button" aria-label="Notificaciones">🔔<i></i></button></div>
+            <div class="inote" id="inote" role="status"></div>
+            <div class="igate" id="igate"></div>
+            <button class="iloc" id="iloc" type="button" aria-label="Centrar mi ubicación">◎</button>
+            <div class="imini" id="imini" aria-hidden="true"></div>
+            <div class="izoom"><button id="izin" type="button" aria-label="Acercar">+</button><button id="izout" type="button" aria-label="Alejar">−</button></div>
+            <div class="ipills" id="ipills"></div>
+            <div class="isvc"><button class="ihandle" id="ihandle" type="button" aria-expanded="true" aria-label="Ocultar servicios cerca de ti"><span></span><b>Servicios cerca de ti</b><em aria-hidden="true">⌄</em></button><div class="isv" id="isv"></div></div>
+            <nav class="itab" aria-label="Menú principal"><button data-t="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Inicio</button><button data-t="guia"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Guía</button><button data-t="viaje"><svg class="ic" aria-hidden="true"><use href="#i-flight"/></svg>Mi viaje</button><button data-t="mapa" class="on"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Mapa</button><button data-t="social"><svg class="ic" aria-hidden="true"><use href="#i-groups"/></svg>Social</button><button data-t="perfil"><svg class="ic" aria-hidden="true"><use href="#i-person"/></svg>Perfil</button></nav>
+          </div>
+          <div class="homebar"></div>
+        </div>
+      </div>
+      <p class="note phone-cap">Prueba la vista 3D: flechas ↑ ↓ para avanzar y ← → para girar.</p>
+    </section>
+
+    <section data-page="social" hidden>
+      <p class="hint">Haz una pregunta en el foro o mira los países que has visitado.</p>
+      <div class="stats" id="socStats"></div>
+      <div class="tabs stabs" role="tablist" aria-label="Secciones sociales">
+        <button role="tab" aria-selected="true" data-st="foro">Foro</button><button role="tab" aria-selected="false" data-st="mundo">Mi mundo</button>
+      </div>
+      <div data-sp="foro">
+        <p class="fstat" id="fstat" role="status"></p>
+        <article class="panel"><h3>Haz una pregunta</h3>
+          <form id="postForm"><label for="pT">Título</label><input id="pT" maxlength="90"><label for="pC">Categoría</label><select id="pC"><option>Aeropuerto</option><option>Documentación</option><option>Equipaje</option><option>Destinos</option><option>Familia</option><option>Otros</option></select><label for="pB">Tu pregunta</label><textarea id="pB" rows="3" maxlength="400"></textarea><small class="err" id="pErr" role="alert"></small><button class="btn" type="submit">Publicar</button></form></article>
+        <div class="fc" id="fchips" role="group" aria-label="Filtrar el foro por categoría"></div>
+        <div id="forum"></div>
+      </div>
+      <div data-sp="pub" hidden><div id="pubBox"></div></div>
+      <div data-sp="mundo" hidden>
+        <article class="panel"><h3>Mi mapamundi</h3><p class="muted sm">Los países se colorean al completar un vuelo. También puedes marcarlos a mano.</p>
+          <svg id="world2" viewBox="0 8 360 142" class="wmap" role="img" aria-label="Mapamundi en blanco y negro; los países visitados aparecen coloreados"></svg>
+          <div class="map" id="myMap"></div></article>
+      </div>
+    </section>
+
+    <section data-page="perfil" hidden>
+      <p class="hint">Aquí ves tu título, tu mapamundi y tus logros.</p>
+      <article class="panel prof"><span class="avL" id="avL" aria-hidden="true">TB</span><div><h3 id="perfName"></h3><p id="perfInfo" class="muted"></p><span class="badge">Perfil público</span> <span id="perfTitle"></span></div></article>
+      <div class="stats" id="perfStats"></div>
+      <article class="panel" id="rankCard"></article>
+      <article class="panel"><h3>Mi mapamundi</h3><svg id="world3" viewBox="0 8 360 142" class="wmap" role="img" aria-label="Mapamundi en blanco y negro; los países visitados aparecen coloreados"></svg><div class="map" id="myMap2"></div></article>
+      <h3 class="sub">Mis logros</h3><div class="achs" id="achP"></div>
+      <article class="panel" style="margin-top:1rem"><h3>Mis últimas intervenciones en el foro</h3><div id="myPosts"></div></article>
+      <article class="panel"><div class="row"><button class="btn sm" id="tutAgain" type="button">Ver tutorial de nuevo</button><button class="btn sm outline" data-go="config" type="button">Configuración</button><button class="btn sm outline" id="logout" type="button">Cerrar sesión</button></div></article>
+    </section>
+
+    <section data-page="config" hidden>
+      <p class="hint">Elige el modo que mejor te venga. El cambio se aplica al momento.</p>
+      <article class="panel"><h3>Accesibilidad</h3><p class="muted sm">Elige cómo quieres usar TravelBuddy. Se guarda en este dispositivo.</p><div role="radiogroup" aria-label="Modo de accesibilidad" id="accRg"></div></article>
+      <article class="panel" id="palPanel"><h3>Colores de la app</h3><p class="muted sm">Elige la combinación de colores que más te guste. El cambio se aplica al momento y se guarda en este dispositivo.</p><div class="pal-rg" id="palRg" role="radiogroup" aria-label="Colores de la app"></div><p class="muted sm" id="palSt" role="status"></p></article>
+      <article class="panel advx" id="shortcuts"><h3>Atajos de teclado</h3><p class="muted sm"><kbd>1</kbd>–<kbd>6</kbd> cambian de pantalla · <kbd>O</kbd> configuración · <kbd>C</kbd> chat · <kbd>T</kbd> tema · <kbd>M</kbd> vista móvil o PC</p></article>
+      <article class="panel"><h3>Chatbot Buddy</h3><div class="swrow"><div><b>Mostrar el chatbot</b><p class="muted sm" id="chatSt"></p></div><button id="chatSw" class="sw" type="button" role="switch" aria-checked="true" aria-label="Chatbot Buddy"><span></span></button></div></article>
+      <article class="panel"><h3>Mis datos</h3><p class="muted sm">Tu cuenta se guarda solo en este dispositivo.</p><div class="row"><button class="btn sm outline" id="delAcc" type="button">Eliminar mi cuenta</button><button class="btn sm outline" id="wipeAll" type="button">Borrar todos los datos del dispositivo</button></div></article>
+      <article class="panel adv"><h3>Herramientas de demostración</h3><p class="muted sm">Para dejar el foro limpio después de una prueba. Los posts de ejemplo se conservan.</p><div class="row"><input id="admCode" type="password" aria-label="Código de administrador" placeholder="Código de administrador" autocomplete="off"><button class="btn sm outline" id="clearForum" type="button">Limpiar foro</button><button class="btn sm outline" id="admCom" type="button">Ver personas registradas</button></div><p id="admErr" class="muted sm" role="status"></p><div id="comBox" hidden></div></article>
+      <article class="panel"><h3>Apariencia y vista</h3><div class="row"><button class="btn sm outline" id="cfgTheme" type="button">Cambiar tema</button><button class="btn sm outline" id="cfgView" type="button">Vista móvil</button></div></article>
+    </section>
+    <footer class="foot">TRAVELBUDDY · YOUR TRAVEL COMPANION · PROTOTIPO<span class="prov"></span></footer>
+  </main>
+  <div id="tut" class="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" tabindex="-1" hidden>
+  <h2 id="tutT"></h2><p id="tutP"></p><p class="muted sm" id="tutProg" aria-live="polite"></p>
+  <div class="row"><button class="btn sm outline" id="tutSkip" type="button">Saltar</button><button class="btn sm outline" id="tutPrev" type="button">Anterior</button><button class="btn sm" id="tutNext" type="button">Siguiente</button></div>
+</div>
+  <button class="chatfab" id="chatfab" type="button" aria-expanded="false" aria-controls="chat">💬 <span>Pregunta a Buddy</span></button>
+  <section class="chat" id="chat" role="dialog" aria-labelledby="chatT" hidden>
+    <header><b id="chatT">Buddy · asistente de viaje</b><button id="chatx" type="button" aria-label="Cerrar el chat">✕</button></header>
+    <p class="chatnote">Asistente de demostración con respuestas predefinidas. Para normas oficiales, consulta a tu aerolínea.</p>
+    <div class="cmsgs" id="cmsgs" aria-live="polite"></div>
+    <div class="cchips" id="cchips"></div>
+    <form class="cform" id="cform"><input id="cin" aria-label="Escribe tu pregunta" placeholder="Normas, destinos, consejos…" autocomplete="off"><button class="btn sm" type="submit">Enviar</button></form>
+  </section>
+</div>
+
+<dialog id="cfm" role="alertdialog" aria-labelledby="cfmT" aria-describedby="cfmP"><h3 id="cfmT"></h3><p id="cfmP"></p><div class="row"><button class="btn sm outline" id="cfmNo" type="button">Cancelar</button><button class="btn sm" id="cfmYes" type="button"></button></div></dialog>
+<script src="js/config.js"></script>
+<script src="js/flights.js"></script>
+<script src="js/vuelosreales.js"></script>
+<script src="js/main.js"></script>
+<script src="js/wow.js"></script>
+<script src="js/wow2.js"></script>
+<script src="js/wow3.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/visor3d.js"></script>
+<script src="js/social.js"></script>
+<script src="js/perfil.js"></script>
+<script src="js/ajustes.js"></script>
+<script src="js/devtools.js"></script>
+<script src="js/sencillo.js"></script>
+<script src="js/llegada.js"></script>
+<script src="js/colores.js"></script>
+</body>
+</html>

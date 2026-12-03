@@ -1,0 +1,125 @@
+/* =====================================================================
+   TravelBuddy · capa «mapa» (encargo 02/12 tarde, puntos 3 y 8).
+   Se carga después de wow3.css y antes de sencillo.css.
+   A) Vista normal del mapa (sin pantalla completa): calma y jerarquía.
+      Todo va bajo N = :root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full)
+      para no tocar el modo sencillo ni la pantalla completa.
+   B) Rendimiento del 3D (todos los modos): ver ENTREGA_22.md.
+   ===================================================================== */
+
+/* ---------- A0. Nodos de esta capa: fuera en modo sencillo y en pantalla completa ---------- */
+[data-acc=sencillo] .mp,.phone.full .mp{display:none!important}
+
+/* ---------- A1. Lo secundario, recogido ---------- */
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) :is(#notes,.sheet,.hud,.svarr){display:none}
+:root:not([data-acc=sencillo]) [data-page=mapa]:not(.mp-steps) .phone:not(.full) :is(#steps,.screen>h3.sub){display:none}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #v2d:not(.mp-find-on) .mapui{display:none}
+
+/* ---------- A2. Tarjeta de la puerta: #info como talón de embarque ---------- */
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info{
+  --sw:6.6rem;position:relative;display:grid;gap:0;margin:.2rem 0 .7rem;
+  grid-template-columns:1fr auto var(--sw);grid-template-areas:"g g s" "d w s";
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-pass,.85rem);
+  box-shadow:inset 5px 0 0 var(--band),var(--lift);overflow:hidden}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info>div{background:none;border:0;border-radius:0;padding:.55rem .8rem .1rem 1.05rem;min-width:0}
+#info>div:nth-child(1){grid-area:g}#info>div:nth-child(2){grid-area:s}#info>div:nth-child(3){grid-area:d}#info>div:nth-child(4){grid-area:w}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info>div:nth-child(1){padding-top:.75rem}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info>div:nth-child(1) b{font-size:1.55rem;line-height:1.15;display:inline-block;margin-top:.15rem}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info>div:nth-child(n+3){padding-bottom:.7rem}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info>div:nth-child(n+3) b{font-size:1rem}
+/* Talón: «Embarque en», separado por un perforado con dos muescas */
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info>div:nth-child(2){
+  background:var(--stub);border-left:2px dashed var(--perf);display:grid;align-content:center;gap:.15rem;padding:.6rem .7rem;text-align:center}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info>div:nth-child(2) b{font-size:1.3rem;color:var(--accent)}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info::before,
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info::after{
+  content:'';position:absolute;right:calc(var(--sw) - .55rem);width:1.1rem;height:1.1rem;border-radius:50%;background:var(--hole,var(--bg));border:1px solid var(--line);z-index:1}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info::before{top:-.6rem}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info::after{bottom:-.6rem}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info small{font-size:.7rem}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info b{white-space:nowrap}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #info>div:nth-child(3){padding-right:.4rem}
+
+/* ---------- A3. Cartel «Siguiente» (como los carteles del pasillo 3D) ---------- */
+.mp-sign{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;margin:0 0 .45rem;
+  background:var(--navy);color:#fff;border-radius:.7rem;padding:.6rem .6rem .6rem .7rem}
+[data-theme=dark] .mp-sign{background:#0a1022;border:1px solid #3a4c74}
+.mp-arr{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:.4rem;background:#f6f0e2;color:#223052;font:800 1.35rem/1 'Plus Jakarta Sans',sans-serif}
+.mp-st{margin:0;display:grid;line-height:1.25;min-width:0}
+.mp-st small{font-size:.7rem;color:#c9d2e6}
+.mp-st b{font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-st span{font-size:.78rem;color:#dfe5f2;font-variant-numeric:tabular-nums}
+.mp-go{border:0;border-radius:2rem;background:#f6f0e2;color:#223052;font:800 .8rem 'Plus Jakarta Sans',sans-serif;padding:.5rem .85rem;cursor:pointer;min-height:2.3rem}
+.mp-go:hover{background:#fff}.mp-go:focus-visible,.mp-route:focus-visible,.mp-find:focus-visible,.mp-doc summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mp-sign.mp-done .mp-arr{background:#cfe8cd;color:#1d4d1a}
+.mp-demo{margin:0 0 .45rem;font-size:.75rem;color:var(--muted)}.mp-demo .lnk{font-size:.75rem;text-decoration:underline}
+.mp-demo[hidden]{display:none}
+/* Documentación del punto: plegada */
+.mp-doc{border:1px solid var(--line);border-radius:.7rem;background:var(--card);padding:0;margin:0 0 .8rem}
+.mp-doc summary{list-style:none;display:flex;align-items:center;gap:.45rem;padding:.55rem .75rem;font-size:.82rem;border-radius:.7rem}
+.mp-doc summary::-webkit-details-marker{display:none}
+.mp-doc summary::after{content:'⌄';margin-left:auto;font-size:1.1rem;line-height:1;color:var(--muted);transition:transform .25s}
+.mp-doc[open] summary::after{transform:rotate(180deg)}
+.mp-doc summary b{font-weight:700}
+.mp-doc div{padding:0 .75rem .6rem;font-size:.82rem}.mp-doc p{margin:.1rem 0 .35rem}
+
+/* ---------- A4. Selector 2D / 3D: control segmentado discreto ---------- */
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) .seg{margin:0 0 .5rem;gap:.25rem;padding:.25rem;background:var(--alt);border-radius:.75rem;flex-wrap:nowrap}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) .seg .btn{flex:1;border:0;border-radius:.55rem;padding:.45rem .6rem;font-size:.82rem}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) .seg .btn[aria-pressed=false]{background:transparent;color:var(--text)}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) .seg .btn[aria-pressed=true]{background:var(--brand);color:#fff;border:0}
+
+/* ---------- A5. Plano 2D: limpio; buscar, zoom y pantalla completa en las esquinas ---------- */
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #v2d{aspect-ratio:330/390;border-radius:.8rem}
+.mp-find{position:absolute;top:.5rem;left:.5rem;z-index:3;display:inline-flex;align-items:center;gap:.35rem;border:0;border-radius:2rem;background:#fff;color:#3c4043;
+  font:700 .78rem 'Plus Jakarta Sans',sans-serif;padding:.45rem .8rem;box-shadow:0 1px 4px #0004;cursor:pointer;min-height:2.2rem}
+#v2d.mp-find-on .mp-find{display:none}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #v2d .mapui.top{right:.5rem}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #v2d.mp-find-on .zoom{top:5.4rem}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) .zoom{top:.5rem;bottom:auto;right:.5rem}
+/* Pantalla completa: botón con texto, abajo a la derecha (2D y 3D) */
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) .exp{
+  top:auto;bottom:.6rem;right:.6rem;width:auto;height:auto;min-height:2.4rem;display:inline-flex;align-items:center;gap:.4rem;
+  padding:.45rem .85rem .45rem .7rem;border-radius:2rem;background:var(--brand);color:#fff;font:700 .8rem 'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 10px #0005}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) .exp::after{content:'Pantalla completa'}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) .exp:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--brand)}
+:root[data-theme=dark]:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) .exp{background:var(--brand2);border:1px solid var(--accent)}
+
+/* ---------- A6. Vista 3D: solo el pasillo, la brújula y los controles ---------- */
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #v3d{padding:0;overflow:hidden;border-radius:.8rem;--vph:300px}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #v3d .vp{height:var(--vph);border-radius:0}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #v3d .exp{top:calc(var(--vph) - 3rem);bottom:auto}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #v3d .cmp{top:.6rem;left:.6rem;width:2.1rem;height:2.1rem}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #v3d .ctl{display:grid;grid-template-columns:1fr 1.25fr 1.25fr 1fr;gap:.3rem;margin:0;padding:.45rem;background:var(--card);border-top:1px solid var(--line)}
+:root:not([data-acc=sencillo]) [data-page=mapa] .phone:not(.full) #v3d .ctl .btn{padding:.45rem .2rem;font-size:.72rem;justify-content:center;text-align:center;white-space:nowrap}
+
+/* ---------- A7. Recorrido: línea de 5 puntos que despliega la lista ---------- */
+.mp-route{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;
+  margin:.8rem 0 .4rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:.7rem;background:var(--card);font-size:.82rem}
+.mp-route b{font-weight:700}.mp-route em{font-style:normal;font-size:1.1rem;color:var(--muted);transition:transform .25s}
+.mp-route[aria-expanded=true] em{transform:rotate(180deg)}
+.mp-dots{display:flex;align-items:center}
+.mp-dots i{width:.6rem;height:.6rem;border-radius:50%;border:2px solid var(--perf);background:var(--card);box-sizing:border-box}
+.mp-dots i+i{margin-left:.75rem;position:relative}
+.mp-dots i+i::before{content:'';position:absolute;right:calc(100% + 2px);top:50%;width:.65rem;border-top:2px dotted var(--perf);transform:translateY(-50%)}
+.mp-dots i.ok{background:var(--band);border-color:var(--band)}
+.mp-dots i.now{width:.85rem;height:.85rem;background:var(--route);border-color:var(--route);box-shadow:0 0 0 3px color-mix(in srgb,var(--route) 25%,transparent)}
+:root:not([data-acc=sencillo]) [data-page=mapa].mp-steps .phone:not(.full) .screen>h3.sub{display:none}
+@media(prefers-reduced-motion:reduce){.mp-route em,.mp-doc summary::after{transition:none}}
+
+/* ---------- B. Rendimiento del 3D (en todos los modos) ---------- */
+/* B1. El visor 3D se aísla: lo que pasa dentro no obliga a repintar ni recolocar el resto de la página */
+.vp{contain:layout paint;isolation:isolate}
+/* B2. Flechas del suelo sin drop-shadow: 13 filtros dentro de un contexto 3D = 13 superficies extra en cada fotograma */
+.ar i{filter:none;box-shadow:none}
+/* B3. Animaciones que no paran: el ▲ que «bota» sobre el 3D (recompone las ~70 capas 3D 60 veces/s)
+       y el pulso del punto azul del plano (anima el radio = repinta el SVG entero cada fotograma).
+       Ahora llaman la atención unas veces al aparecer y se paran. */
+.svarr{animation-iteration-count:4}
+#plan circle[style*=ping]{animation-iteration-count:3!important}
+/* B4. Con el 3D a la vista no se difumina lo que hay debajo de las barras fijas (backdrop-filter
+       obliga a releer y desenfocar la escena 3D en cada fotograma) */
+body.mview:has([data-page=mapa]:not([hidden]) #v3d:not([hidden])) .side{backdrop-filter:none;background:var(--card)}
+body.mview:has([data-page=mapa]:not([hidden]) #v3d:not([hidden])) .bar{backdrop-filter:none;background:var(--bg)}
+/* B5. Elementos del pasillo que han quedado detrás de la cámara (los oculta main.js): fuera de la composición */
+.world>.cull{display:none}

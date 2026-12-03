@@ -1,0 +1,317 @@
+/* =====================================================================
+   TravelBuddy · capa «sencillo» (tarea 21). Carga la ÚLTIMA (después de wow2.css).
+   Va con js/sencillo.js. Todo va bajo [data-acc=sencillo], salvo la regla que
+   oculta los bloques propios (.s-only) fuera de ese modo: en normal y avanzado
+   la app se ve exactamente igual que en la tarea 17.
+   Idea: enseñar MENOS, no lo mismo más grande.
+   - Una columna, también en PC. Letra de 20 px, interlineado 1,55, líneas cortas.
+   - Sin decoración ni movimiento: ni perforados, ni fichas, ni sellos, ni texturas,
+     ni sombras, ni animaciones, ni transiciones, ni MAYÚSCULAS, ni cursiva.
+   - Objetivos de 52 px como mínimo y foco de 4 px. Contraste del texto ≥ 7:1.
+   - Cada pantalla: título · frase · acción principal · «Ver más».
+   ===================================================================== */
+
+/* ---------- 0. Fuera de sencillo, los bloques propios no existen ---------- */
+html:not([data-acc=sencillo]) .s-only{display:none!important}
+
+/* ---------- 1. Variables: fondos lisos y contraste alto ---------- */
+[data-acc=sencillo]{font-size:125%;                      /* 1rem = 20 px */
+  --bg:#f7f3ea;--card:#fff;--side:#f1ebde;--alt:#f3ecdc;--paper:#fff;
+  --text:#1d1414;--muted:#3a3030;--line:#766955;          /* texto 16:1, secundario 11:1, bordes 5:1 */
+  --mark:var(--brand);--focus:#5d0000}
+[data-theme=dark][data-acc=sencillo]{
+  --bg:#0d1427;--card:#16223d;--side:#101a30;--alt:#1d2a48;--paper:#16223d;
+  --text:#f6f1e7;--muted:#dde2ee;--line:#8796bb;          /* texto 15:1, secundario 12:1, bordes 5:1 */
+  --mark:var(--accent);--focus:#ffd28a}
+
+/* ---------- 2. Calma total ---------- */
+[data-acc=sencillo] *,[data-acc=sencillo] *::before,[data-acc=sencillo] *::after{
+  animation:none!important;transition:none!important;letter-spacing:normal!important;text-transform:none!important;font-style:normal}
+[data-acc=sencillo]{scroll-behavior:auto;scroll-padding:1rem 0 6rem}
+[data-acc=sencillo] :is(button,.btn,.mini,.sq):active{transform:none}
+[data-acc=sencillo] :is(.panel,.mini,.com):hover{transform:none}
+
+/* ---------- 3. Texto ---------- */
+[data-acc=sencillo] body{font-size:1rem;line-height:1.55}
+[data-acc=sencillo] body.mview .main{font-size:1rem}
+[data-acc=sencillo] :is(p,li,legend){max-width:65ch}
+[data-acc=sencillo] .main :is(.sm,small,.note,.who){font-size:.9rem}   /* 18 px: nada por debajo de 16 */
+[data-acc=sencillo] .muted{color:var(--muted)}
+[data-acc=sencillo] :focus-visible{outline:4px solid var(--focus)!important;outline-offset:3px!important}
+[data-acc=sencillo] .s-lead{font-size:1.1rem;margin:0 0 1.1rem}
+[data-acc=sencillo] .s-big{font-size:1.2rem;font-weight:800;line-height:1.4;margin:.2rem 0 .3rem}
+[data-acc=sencillo] .s-card p+p{margin-top:.25rem}
+[data-acc=sencillo] :is(.s-card h2,.s-h2){font-size:1.3rem;line-height:1.3;margin:0 0 .6rem}
+[data-acc=sencillo] .s-h2{margin:1.6rem 0 .7rem}
+[data-acc=sencillo] .panel h3{font-size:1.15rem}
+
+/* ---------- 4. Controles: grandes, con borde y con texto ---------- */
+[data-acc=sencillo] .btn{min-height:2.6rem!important;padding:.55rem 1.2rem!important;font-size:1rem!important;line-height:1.3;border-width:2px;border-radius:.7rem}
+[data-acc=sencillo] .btn.outline{background:transparent;color:var(--mark);border-color:var(--mark)}
+[data-acc=sencillo] .s-main{font-weight:800}
+[data-acc=sencillo] label{font-size:1rem;font-weight:700;margin:1rem 0 .3rem}
+[data-acc=sencillo] :is(input:not([type=checkbox]),select,textarea){min-height:2.6rem;font-size:1rem!important;border:2px solid var(--line);background:var(--card);color:var(--text)}
+[data-acc=sencillo] .err{font-weight:700;font-size:.95rem;margin-top:.3rem}
+[data-acc=sencillo] .row{gap:.8rem}
+[data-acc=sencillo] .tabs button{min-height:2.6rem;font-size:1rem;border:2px solid var(--line)}
+[data-acc=sencillo] .tabs [aria-selected=true]{border-color:var(--brand)}
+[data-acc=sencillo] summary{min-height:2.6rem;display:flex;align-items:center}
+[data-acc=sencillo] .s-acc{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.1rem}
+[data-acc=sencillo] .s-morew{margin:0 0 1.2rem}
+[data-acc=sencillo] .s-more{width:100%;text-align:left}
+
+/* ---------- 5. Bloques: planos, borde visible, sin sombras ---------- */
+[data-acc=sencillo] :is(.panel,.s-card){background:var(--card);border:2px solid var(--line);border-radius:.8rem;padding:1.2rem 1.3rem;box-shadow:none;margin:0 0 1.2rem}
+[data-acc=sencillo] :is(.cards2,.cards4,.achs,.comg){grid-template-columns:1fr!important}
+[data-acc=sencillo] #gTips{display:grid!important;grid-template-columns:1fr!important;gap:1rem;margin:0 0 1.2rem!important;padding:0!important;overflow:visible}
+[data-acc=sencillo] .cards2{gap:0}
+
+/* ---------- 6. Estructura: menú, cabecera y columna ---------- */
+[data-acc=sencillo] .shell{grid-template-columns:15rem 1fr}
+[data-acc=sencillo] body:not(.mview) .main{max-width:44rem;margin:0;padding:1.4rem 2rem 7rem}
+[data-acc=sencillo] :is(.sidecard,.brand small,.kicker,.foot,#avatar,#themeBtn,#viewBtn,.bar>div>p.muted,.hint){display:none!important}
+[data-acc=sencillo] .side{gap:1.2rem;padding:1.1rem .9rem}
+[data-acc=sencillo] .side .brand b{font-size:1.1rem}
+[data-acc=sencillo] .side .logo-img{height:48px}      /* mismo tamaño que en normal: al cambiar de modo, Chrome no remuestrea el logotipo */
+[data-acc=sencillo] .side nav{gap:.5rem}
+[data-acc=sencillo] .side nav :is([data-go=social],[data-go=perfil]){display:none!important}   /* van en «Más» */
+[data-acc=sencillo] .side nav button{min-height:3rem;padding:.55rem .9rem;font-size:1.05rem;font-weight:700;color:var(--text);border:2px solid transparent;border-radius:.7rem}
+[data-acc=sencillo] .side nav button.on:not(.spot){background:var(--card);color:var(--text);border-color:var(--text);box-shadow:inset .45rem 0 0 var(--mark);font-weight:800}
+[data-acc=sencillo] .side nav button:hover:not(.on):not(.spot){background:var(--card);border-color:var(--line)}
+[data-acc=sencillo] .side nav .ic{width:1.5rem;height:1.5rem}
+[data-acc=sencillo] .bar{align-items:center;gap:1rem;margin-bottom:1.4rem}
+[data-acc=sencillo] .bar h1{font-size:1.6rem;line-height:1.2}
+[data-acc=sencillo] .s-modo{font-size:.9rem;color:var(--muted);margin-top:.3rem}
+[data-acc=sencillo] #cfgBtn{width:auto;height:auto;min-height:2.6rem;display:inline-flex;align-items:center;gap:.5rem;padding:.4rem 1rem;
+  border:2px solid var(--line);background:var(--card);color:var(--text);font:700 .95rem/1.2 inherit;border-radius:.7rem}
+[data-acc=sencillo] #cfgBtn .ic{width:1.4rem;height:1.4rem}
+
+/* Vista móvil (📱) y móvil real: barra inferior de 5 botones con icono y texto, cabecera con «Configuración» */
+[data-acc=sencillo] body.mview .side{background:var(--card);backdrop-filter:none;border:2px solid var(--line);box-shadow:none}
+[data-acc=sencillo] body.mview .side nav button{min-height:3.5rem;font-size:.8rem;color:var(--text);border:0;padding:.25rem 0;gap:.15rem}
+[data-acc=sencillo] body.mview .side nav button.on:not(.spot){border:0;box-shadow:none;background:none}
+[data-acc=sencillo] body.mview .side nav .ic{width:1.45rem;height:1.45rem}
+[data-acc=sencillo] body.mview .nv{padding:.15rem .6rem}
+[data-acc=sencillo] body.mview .bar{height:3.4rem;background:var(--bg);backdrop-filter:none;border-bottom:2px solid var(--line);padding:0 .8rem}
+[data-acc=sencillo] body.mview .bar>div{min-width:0}
+[data-acc=sencillo] body.mview .bar .tools{flex:none}            /* el botón «Configuración» no se sale a 360 px: se acorta el título */
+[data-acc=sencillo] body.mview .bar h1{font-size:1.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-acc=sencillo] body.mview #cfgBtn{width:auto;height:auto;min-height:2.6rem;font-size:.85rem;padding:.3rem .7rem;flex:none}
+[data-acc=sencillo] body.mview .main{padding:6.2rem .8rem 10rem;scroll-padding:7rem 0 10rem}
+[data-acc=sencillo] body.mview.real .bar{height:calc(3.4rem + env(safe-area-inset-top))}
+[data-acc=sencillo] body.mview.real .main{padding:calc(4.2rem + env(safe-area-inset-top)) .8rem calc(10rem + env(safe-area-inset-bottom))}
+[data-acc=sencillo] body.mview .panel,[data-acc=sencillo] body.mview .s-card{padding:1rem}
+[data-acc=sencillo] body.mview .s-acc .btn{width:100%}
+[data-acc=sencillo] body.mview .panel h3{font-size:1.1rem}
+
+/* ---------- 7. Inicio: solo «Tu vuelo» y un botón ---------- */
+[data-acc=sencillo] [data-page=home]>:not(#sHome){display:none!important}
+[data-acc=sencillo] .s-datos{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0 1.2rem}
+[data-acc=sencillo] .s-datos div{border:2px solid var(--line);border-radius:.7rem;padding:.6rem .9rem}
+[data-acc=sencillo] .s-datos dt{font-weight:700;color:var(--muted)}
+[data-acc=sencillo] .s-datos dd{margin:0;font-size:2rem;font-weight:800;line-height:1.2}
+
+/* ---------- 8. Mi viaje ---------- */
+/* Sin :has(): sencillo.js marca los paneles con .s-x (se sustituyen) y .s-vm (van en «Ver más»).
+   Así funciona igual en navegadores sin :has() (Chrome < 105, Safari < 15.4, Firefox < 121). */
+[data-acc=sencillo] #flightOut>article.panel:first-child,
+[data-acc=sencillo] .s-x{display:none!important}
+[data-acc=sencillo] [data-page]:not(.s-open) .s-vm{display:none!important}
+[data-acc=sencillo] #flightSearch h3{font-size:1.3rem}
+[data-acc=sencillo] .s-pasos{padding-left:0;list-style:none;margin:.6rem 0 0;display:grid;gap:.5rem}
+[data-acc=sencillo] .s-lab{margin-top:1.1rem}
+[data-acc=sencillo] #flightForm{flex-direction:column;align-items:stretch;margin-top:0}
+[data-acc=sencillo] #flightForm .btn{align-self:flex-start;min-width:10rem}
+[data-acc=sencillo] #flightSearch .muted.sm{margin-top:.8rem}
+[data-acc=sencillo] .s-filas{margin:1rem 0 0}
+[data-acc=sencillo] .s-filas div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;border-top:2px solid var(--alt);padding:.55rem 0}
+[data-acc=sencillo] .s-filas dt{font-weight:700;color:var(--muted)}
+[data-acc=sencillo] .s-filas dd{margin:0;font-weight:800;text-align:right}
+[data-acc=sencillo] :is(.s-fases,.s-grupos){list-style:none;padding:0;margin:.8rem 0;display:grid;gap:.45rem}
+[data-acc=sencillo] :is(.s-fases,.s-grupos) li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .9rem;border:2px solid var(--line);border-radius:.6rem;max-width:none}
+[data-acc=sencillo] :is(.s-fases,.s-grupos) li b{font-weight:700;color:var(--muted);white-space:nowrap}
+[data-acc=sencillo] :is(.s-fases,.s-grupos) [aria-current]{border:3px solid var(--text);font-weight:800}
+[data-acc=sencillo] :is(.s-fases,.s-grupos) [aria-current] b{color:var(--text)}
+[data-acc=sencillo] .s-fam{background:var(--alt);padding:.8rem 1rem;border-radius:.6rem;margin-top:.8rem}
+[data-acc=sencillo] .rmrow{margin-top:.4rem}
+[data-acc=sencillo] body.mview .s-filas div{display:block}
+[data-acc=sencillo] body.mview .s-filas dd{text-align:left}
+[data-acc=sencillo] #itin .it{border-left-width:2px}
+
+/* ---------- 9. Mapa: el camino en texto; el plano, sin marco de teléfono ---------- */
+[data-acc=sencillo] .phone:not(.full){width:auto;max-width:26rem;padding:0;border:0;border-radius:0;background:none;box-shadow:none;margin:0}
+[data-acc=sencillo] .phone:not(.full) .screen{height:auto;overflow:visible;background:none;padding:0;border-radius:0}
+[data-acc=sencillo] :is(.notch,.sbar,.apph,.homebar,#notes,#info,.screen>h3.sub,#steps,.exp,.sheet,.phone-cap){display:none!important}
+[data-acc=sencillo] [data-page=mapa]:not(.s-open) .mapui{display:none!important}   /* tarea 24: el 2D/3D siempre a la vista; solo el buscador va en «Ver más» */
+[data-acc=sencillo] .mapwrap{border:2px solid var(--line)!important;border-radius:.8rem}
+[data-acc=sencillo] .mapui.top{right:.5rem}
+[data-acc=sencillo] .zoom{bottom:.6rem}
+[data-acc=sencillo] .zoom button{width:3rem;height:3rem;font-size:1.6rem;border:2px solid #3c4043}
+[data-acc=sencillo] .seg .btn{flex:1}
+[data-acc=sencillo] .s-doc{margin:.5rem 0 .8rem;padding-left:1.3rem;display:grid;gap:.3rem}
+[data-acc=sencillo] .s-camino{list-style:none;padding:0;margin:0 0 1.2rem;display:grid;gap:.5rem}
+[data-acc=sencillo] .s-camino button{all:unset;box-sizing:border-box;width:100%;min-height:3rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.5rem 1rem;background:var(--card);border:2px solid var(--line);border-radius:.7rem;cursor:pointer;font-weight:600}
+[data-acc=sencillo] .s-camino button[aria-current]{border:3px solid var(--text);background:var(--alt);font-weight:800}
+[data-acc=sencillo] .s-camino b{white-space:nowrap}
+[data-acc=sencillo] .s-camino small{color:var(--muted);font-weight:700}
+[data-acc=sencillo] .ctl .btn{flex:1 1 40%}
+
+/* ---------- 10. Guía: la lista, un grupo cada vez ---------- */
+[data-acc=sencillo] [data-page=guia]>:is(#gHero,h3.sub,p.muted,#gHotel,#gCity){display:none!important}
+[data-acc=sencillo] [data-page=guia]:not(.s-open)>:is(#sGuiaMas,#gTips){display:none!important}
+[data-acc=sencillo] .s-lista{border:0;padding:0;margin:1.2rem 0 0;min-width:0}
+[data-acc=sencillo] .s-lista legend{font-size:1.2rem;font-weight:800;padding:0;margin-bottom:.2rem}
+[data-acc=sencillo] .s-nota{color:var(--muted);margin-bottom:.4rem}
+[data-acc=sencillo] .s-check{display:flex;gap:.9rem;align-items:flex-start;min-height:3rem;padding:.75rem 1rem;margin:.6rem 0;border:2px solid var(--line);border-radius:.7rem;cursor:pointer;font-weight:600}
+[data-acc=sencillo] .s-check input{flex:none;width:1.6rem;height:1.6rem;margin:.05rem 0 0;accent-color:var(--mark);cursor:pointer}
+[data-acc=sencillo] .s-check.on{background:var(--alt)}
+[data-acc=sencillo] .s-ok{margin-top:.6rem}
+[data-acc=sencillo] :is(.s-num,.s-ul){margin:.4rem 0 1rem;padding-left:1.4rem;display:grid;gap:.6rem}
+[data-acc=sencillo] #gTips .vcard,[data-acc=sencillo] #gTips .vdur{display:none}
+[data-acc=sencillo] #gTips .tcard{gap:.5rem}
+[data-acc=sencillo] #gTips .tcard b{font-size:1.1rem}
+[data-acc=sencillo] #gTips .tl{font-size:.95rem;color:var(--text)}
+[data-acc=sencillo] .favb{min-height:2.6rem;padding:.4rem 1rem;font-size:.95rem;border:2px solid var(--line)}
+[data-acc=sencillo] #gReq summary::before{border-color:var(--mark)}
+
+/* ---------- 11. Social: el foro; el formulario se abre con un botón ---------- */
+[data-acc=sencillo] :is(.stabs,.fstat.ok,.fstat.loc,.post .av,.who .ttl){display:none!important}
+[data-acc=sencillo] [data-page=social]:not(.s-ask) [data-sp=foro]>article.panel{display:none!important}
+[data-acc=sencillo] #sAsk{margin-bottom:1.2rem}
+[data-acc=sencillo] .post{border:2px solid var(--line);padding:1.1rem 1.2rem}
+[data-acc=sencillo] .post h4{font-size:1.15rem;margin:.4rem 0}
+[data-acc=sencillo] .who{color:var(--muted);gap:.5rem}
+[data-acc=sencillo] .rp{margin-left:.3rem;border-left-width:4px}
+[data-acc=sencillo] .rp .ok2{font-size:.9rem}
+[data-acc=sencillo] .post>.lnk{display:inline-flex;align-items:center;min-height:2.6rem;padding:.3rem 1rem;border:2px solid var(--mark);border-radius:.7rem;font-size:.95rem}
+[data-acc=sencillo] .delb{font-size:0;min-height:2.6rem;display:inline-flex;align-items:center;padding:0 .9rem;border:2px solid var(--line)}
+[data-acc=sencillo] .delb::after{content:'Eliminar';font-size:.9rem;font-weight:700}
+[data-acc=sencillo] .gone{font-style:normal}
+
+/* ---------- 12. Perfil: datos y acciones; título, mapa y logros en «Ver más» ---------- */
+[data-acc=sencillo] :is(.avL,.prof .badge,#perfTitle){display:none!important}
+[data-acc=sencillo] [data-page=perfil]:not(.s-open)>:is(#rankCard,h3.sub,#achP){display:none!important}
+[data-acc=sencillo] #perfName{font-size:1.3rem}
+[data-acc=sencillo] .s-acts .row{flex-direction:column;align-items:stretch}
+[data-acc=sencillo] .map button{min-height:2.6rem;border-style:solid;font-size:.95rem}
+[data-acc=sencillo] .ranks span{font-size:.9rem;border-style:solid}
+[data-acc=sencillo] .ac{border:2px solid var(--line)!important;box-shadow:none}
+[data-acc=sencillo] .ac h4{font-size:1.05rem}
+
+/* ---------- 13. Configuración y «Más» ---------- */
+[data-acc=sencillo] .rad{padding:1rem 1.1rem;margin:.6rem 0;border-width:2px}
+[data-acc=sencillo] .rad[aria-checked=true]{border:3px solid var(--text);background:var(--alt)}
+[data-acc=sencillo] .rad .dot{width:1.6rem;height:1.6rem;border-color:var(--text)}
+[data-acc=sencillo] .rad[aria-checked=true] .dot{border-color:var(--mark)}
+[data-acc=sencillo] .rad[aria-checked=true] .dot::after{background:var(--mark);inset:4px}
+[data-acc=sencillo] .rad b{font-size:1.1rem}
+[data-acc=sencillo] .rad small{font-size:.95rem}
+[data-acc=sencillo] .main .badge{font-size:.85rem}
+[data-acc=sencillo] .sw{width:4.2rem;height:2.4rem;border:2px solid var(--line)}
+[data-acc=sencillo] .sw span{top:.15rem;left:.15rem;width:1.8rem;height:1.8rem}
+[data-acc=sencillo] .sw[aria-checked=true] span{transform:translateX(1.8rem)}
+[data-acc=sencillo] .s-menu{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+[data-acc=sencillo] .s-opt{all:unset;box-sizing:border-box;width:100%;min-height:3.2rem;display:flex;gap:1rem;align-items:center;padding:1rem 1.2rem;
+  background:var(--card);border:2px solid var(--line);border-radius:.8rem;cursor:pointer;color:var(--text)}
+[data-acc=sencillo] .s-opt:hover{border-color:var(--text)}
+[data-acc=sencillo] .s-opt .ic{width:1.8rem;height:1.8rem;fill:var(--mark)}
+[data-acc=sencillo] .s-opt b{display:block;font-size:1.1rem}
+[data-acc=sencillo] .s-opt small{display:block;color:var(--muted);font-size:.95rem}
+[data-acc=sencillo] dialog#cfm{max-width:32rem;padding:1.5rem;border:3px solid var(--line)}
+[data-acc=sencillo] dialog#cfm h3{font-size:1.25rem}
+[data-acc=sencillo] dialog#cfm p{color:var(--text)}
+
+/* ---------- 14. Buddy: siempre con texto; 4 preguntas; «Cerrar» escrito ---------- */
+[data-acc=sencillo] .chatfab{font-size:1rem;min-height:3rem;padding:.6rem 1.2rem;border:2px solid var(--card);box-shadow:0 0 0 2px var(--brand)}
+/* en móvil, una franja fija encima del menú (siempre en el mismo sitio y sin flotar sobre el texto) */
+[data-acc=sencillo] body.mview .chatfab{left:.6rem;right:.6rem;width:auto;height:auto;min-height:2.8rem;border-radius:.9rem;padding:.4rem 1rem;font-size:.95rem;
+  display:flex;justify-content:center;align-items:center;gap:.5rem;opacity:1;bottom:5.3rem}
+[data-acc=sencillo] body.mview.real .chatfab{bottom:calc(5.3rem + env(safe-area-inset-bottom))}
+[data-acc=sencillo] body.mview .chatfab span{display:inline}
+[data-acc=sencillo] .chat{width:min(30rem,calc(100vw - 2rem));height:min(40rem,86vh);border-width:3px}
+[data-acc=sencillo] body.mview .chat{width:auto;height:min(78%,40rem);bottom:5.3rem}
+[data-acc=sencillo] body.mview.real .chat{bottom:calc(5.3rem + env(safe-area-inset-bottom))}
+[data-acc=sencillo] .chat header{padding:.5rem .6rem .5rem 1rem;font-size:1.05rem}
+[data-acc=sencillo] #chatx{font-size:0;min-height:2.6rem;display:inline-flex;align-items:center;padding:0 .9rem;border:2px solid #fff;border-radius:.6rem}
+[data-acc=sencillo] #chatx::after{content:'Cerrar';font-size:1rem;font-weight:700}
+[data-acc=sencillo] .chatnote{font-size:.9rem;color:var(--text)}
+[data-acc=sencillo] .cm{font-size:1rem;max-width:94%;line-height:1.5}
+[data-acc=sencillo] .cm.t{opacity:1}
+[data-acc=sencillo] #cchips{display:none}
+[data-acc=sencillo] .s-chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:.5rem .8rem}
+[data-acc=sencillo] .s-chips .fcb{min-height:2.6rem;font-size:.9rem;border-color:var(--line);text-align:left}
+[data-acc=sencillo] .cform{padding:.7rem}
+[data-acc=sencillo] .cform .btn{flex:none}
+
+/* ---------- 15. Tutorial: quieto, letra grande ---------- */
+[data-acc=sencillo] .tut{width:min(30rem,calc(100vw - 2rem));padding:1.4rem;border-width:3px;font-size:1rem}
+[data-acc=sencillo] body.mview .tut{width:calc(100% - 1.5rem)}
+[data-acc=sencillo] .tut h2{font-size:1.3rem}
+[data-acc=sencillo] #tutP{font-size:1.05rem;margin:.3rem 0 .5rem}
+[data-acc=sencillo] #tutProg{font-weight:700;color:var(--text)}
+[data-acc=sencillo] .spot.spot{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--brand),0 0 0 9999px rgba(5,8,18,.8)}
+
+/* ---------- 16. Acceso: sin foto de fondo ni perforado ---------- */
+[data-acc=sencillo] .authwrap{background:var(--bg)}
+[data-acc=sencillo] .authbox{max-width:32rem;-webkit-mask:none;mask:none;border:2px solid var(--line);background:var(--card)}
+[data-acc=sencillo] .authbox::before{content:none}
+[data-acc=sencillo] .authbox .brand b{font-size:1.2rem}
+[data-acc=sencillo] .authbox h1{font-size:1.6rem}
+[data-acc=sencillo] .warn{font-size:.95rem;color:var(--text)}
+
+@media(forced-colors:active){
+  [data-acc=sencillo] :is(.s-card,.s-check,.s-camino button,.s-opt,:is(.s-fases,.s-grupos) li){border:2px solid CanvasText}
+}
+/* Ya estás en Configuración: no se repite el botón de la cabecera (evita «Configur…» cortado en 360 px) */
+[data-acc=sencillo] body.s-en-config #cfgBtn:not(.spot){display:none}
+
+/* Tutorial en sencillo (PC, tema claro): la opción iluminada recupera el fondo granate del modo normal,
+   así que el texto y el icono van en crema para que se lean */
+[data-acc=sencillo] .side nav button.spot{color:#fff8ec}
+[data-acc=sencillo] .side nav button.spot .ic{color:#fff8ec;fill:currentColor}
+/* «Saltar al contenido» en sencillo: legible en oscuro, objetivo grande y por encima de la cabecera fija del móvil */
+[data-acc=sencillo] .skip:focus{position:fixed;top:8px;left:8px;z-index:10000;display:inline-flex;align-items:center;min-height:48px;
+  padding:.6rem 1rem;color:var(--text);background:var(--card);border:2px solid var(--text);border-radius:.5rem;text-decoration:underline}
+
+/* ---------- 17. Tarea 24: más opciones a mano y el 3D fácil de encontrar ---------- */
+/* Botón «Ver el aeropuerto en 3D»: grande, a todo lo ancho, con icono y texto */
+[data-acc=sencillo] .s-3d{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:3.2rem!important;font-weight:800}
+[data-acc=sencillo] .s-3d .ic{width:1.6rem;height:1.6rem;fill:currentColor;flex:none}
+[data-acc=sencillo] .s-acc .s-main+.s-3d{margin-top:0}
+[data-acc=sencillo] #sHome .s-acc .btn{flex:1 1 14rem}
+[data-acc=sencillo] #sHome .s-acc .s-3d{width:auto}
+[data-acc=sencillo] .s-3dcard .s-acc{margin-top:.6rem}
+[data-acc=sencillo] .s-opt>.ic{flex:none}
+/* El cambio 2D / 3D junto al plano, grande */
+[data-acc=sencillo] [data-page=mapa] .seg{gap:.6rem;margin:0 0 .8rem}
+[data-acc=sencillo] [data-page=mapa] .seg .btn{min-height:3rem!important}
+[data-acc=sencillo] #v3d .ctl{gap:.5rem;margin-top:.7rem}
+[data-acc=sencillo] #v3d .ctl .btn{min-height:2.8rem!important;font-size:.95rem!important;padding:.4rem .6rem!important}
+
+/* Vista de móvil (📱): el botón vuelve a la cabecera de PC, con texto */
+[data-acc=sencillo] body:not(.real):not(.mview) #viewBtn{display:inline-flex!important;width:auto;height:auto;min-height:2.6rem;align-items:center;gap:.4rem;padding:.4rem 1rem;
+  border:2px solid var(--line);background:var(--card);color:var(--text);font:700 .95rem/1.2 inherit;border-radius:.7rem}
+[data-acc=sencillo] body:not(.real):not(.mview) #viewBtn::after{content:'Vista de móvil'}
+[data-acc=sencillo] body:not(.real):not(.mview) #viewBtn{white-space:nowrap;flex:none}
+[data-acc=sencillo] .bar .tools{flex:none}
+/* Dentro del marco no cabe: para volver a PC, un botón fuera del teléfono (arriba a la derecha) */
+.s-pcbtn{display:none}
+[data-acc=sencillo] body.mview:not(.real) .s-pcbtn{display:inline-flex;align-items:center;gap:.4rem;position:fixed;top:1rem;right:1rem;z-index:20;min-height:2.6rem;
+  padding:.4rem 1rem;border:2px solid #fff8ec;border-radius:.7rem;background:#0b0b10;color:#fff8ec;font:700 .95rem/1.2 inherit;cursor:pointer}
+[data-acc=sencillo] body.mview.pfull .s-pcbtn{display:none}
+/* Dentro del marco: menú inferior pegado abajo, a todo lo ancho (el texto ya no asoma por debajo) */
+[data-acc=sencillo] body.mview .side{left:0;right:0;bottom:0;border:0;border-top:2px solid var(--line);border-radius:0;padding:.3rem .3rem .7rem}
+[data-acc=sencillo] body.mview.real .side{padding-bottom:calc(.4rem + env(safe-area-inset-bottom))}
+[data-acc=sencillo] body.mview .chatfab{bottom:5.2rem}
+[data-acc=sencillo] body.mview.real .chatfab{bottom:calc(4.9rem + env(safe-area-inset-bottom))}
+[data-acc=sencillo] body.mview .chat{bottom:5.2rem}
+[data-acc=sencillo] body.mview.real .chat{bottom:calc(4.9rem + env(safe-area-inset-bottom))}
+/* Barra de estado falsa del marco: ≥ 16 px también en sencillo */
+[data-acc=sencillo] body.mview .mstatus{font-size:.8rem;padding:.56rem 1.1rem .24rem}
+[data-acc=sencillo] body.mview .mstatus i{width:6rem;height:1.3rem}          /* mismo tamaño en px que en normal (1rem = 20 px aquí) */
+/* En 3D, el buscador (que es del plano 2D) no se ofrece */
+[data-acc=sencillo] [data-page=mapa].s-3don .s-morew{display:none}
+[data-acc=sencillo] body.mview #v3d .ctl .btn{font-size:.85rem!important;white-space:nowrap}
+[data-acc=sencillo] body.mview .s-3d{padding-inline:.7rem!important;font-size:.95rem!important}
+[data-acc=sencillo] .s-3d span{text-wrap:balance}

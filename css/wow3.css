@@ -1,0 +1,118 @@
+/* =====================================================================
+   TravelBuddy · capa «wow3» (tarea 20): animación al introducir el número de vuelo.
+   Se carga DESPUÉS de wow2.css. Quitar este <link> y el <script> de js/wow3.js
+   devuelve Mi viaje a como estaba en la tarea 17.
+   Tres piezas, mismo lenguaje que la tarjeta de embarque (wow.css):
+   1. El campo #flightNo se ve como fichas de un panel de salidas.
+   2. Al encontrar el vuelo: la ranura «busca» y la tarjeta sale impresa.
+   3. Vuelo no encontrado: las fichas se ponen en rojo y hacen un «no» corto.
+   Todo el aspecto de fichas existe SOLO con movimiento permitido y fuera del modo
+   sencillo: en esos dos casos el campo es el campo normal de siempre.
+   ===================================================================== */
+
+/* ---------- 0. Envoltorio (siempre presente; en modo normal no cambia nada) ----------
+   wow3.js mete #flightNo en span.fno. Ocupa el hueco que ocupaba el input en .row
+   (flex:1; min-width:10rem), así que el formulario se maqueta igual en todos los modos. */
+.fno{position:relative;display:block;flex:1 1 10rem;min-width:10rem;border-radius:.6rem}
+.fno-board,.fno-probe{display:none}
+
+/* ---------- 1. Campo como fichas (fuera del modo sencillo; con «reducir animaciones» se ven igual, pero sin girar) ---------- */
+@media all{
+  :root:not([data-acc=sencillo]) .fno{
+    --fp:1.95rem;            /* paso: ancho de una ficha + hueco (= ancho de un carácter del input) */
+    --fg:.4rem;              /* hueco entre fichas: ahí vive el cursor */
+    --fh:2.35rem;            /* alto de ficha */
+    --pl:.75rem;             /* relleno lateral del input (= origen de las fichas) */
+    background:var(--bg)
+  }
+  /* en oscuro, las fichas casi negras necesitan el papel de la tarjeta detrás (como en ella) */
+  [data-theme=dark]:not([data-acc=sencillo]) .fno{background:var(--paper)}
+  /* El input sigue ahí, encima, con su borde, su foco y su selección; solo su texto es transparente.
+     Letra monoespaciada + letter-spacing = paso - 1ch: cada carácter ocupa EXACTAMENTE una ficha,
+     así que un clic, arrastrar para seleccionar o mover el cursor con flechas caen en la ficha que se ve. */
+  :root:not([data-acc=sencillo]) .fno #flightNo{position:relative;z-index:1;display:block;width:100%;box-sizing:border-box;
+    height:calc(var(--fh) + 1.05rem);padding:0 var(--pl);background:transparent;
+    font:600 1.2rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;
+    letter-spacing:calc(var(--fp) - 1ch);text-transform:none;
+    color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent}
+  :root:not([data-acc=sencillo]) .fno #flightNo::placeholder{color:transparent;-webkit-text-fill-color:transparent}
+  :root:not([data-acc=sencillo]) .fno #flightNo::selection{background:transparent}
+
+  /* Capa visual (aria-hidden). Va DEBAJO del input: no tapa ni el foco ni los clics. */
+  :root:not([data-acc=sencillo]) .fno-board{display:block;position:absolute;z-index:0;top:1px;bottom:1px;
+    left:calc(1px + var(--pl) - .45rem);right:calc(1px + var(--pl) - .45rem);overflow:hidden;pointer-events:none}
+  :root:not([data-acc=sencillo]) .fno-probe{display:block;position:absolute;visibility:hidden;width:var(--fp);height:0}
+  .fno-track{position:absolute;top:0;bottom:0;left:.45rem;right:0}
+
+  /* Ficha: misma receta que .flap de la tarjeta (marino, tinta crema, bisagra, hoja que se pliega) */
+  .fno-t{position:absolute;top:50%;margin-top:calc(var(--fh) / -2);left:calc(var(--i) * var(--fp) + var(--fg) / 2);
+    width:calc(var(--fp) - var(--fg));height:var(--fh);line-height:var(--fh);text-align:center;border-radius:.2rem;
+    background:var(--flap);color:var(--flap-ink);font-weight:800;font-size:calc(var(--fh) * .58);text-transform:uppercase;
+    perspective:12em;overflow:hidden;font-variant-numeric:tabular-nums;
+    box-shadow:inset 0 -2px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07);
+    transition:background-color .12s,color .12s}
+  .fno-t::after{content:'';position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:var(--flap-seam)}
+  .fno-t i{position:absolute;left:0;right:0;top:0;height:50%;overflow:hidden;background:inherit;color:inherit;
+    transform-origin:50% 100%;opacity:0;font-style:normal;pointer-events:none}
+  .fno-t i::before{content:attr(data-c);display:block;height:var(--fh);line-height:var(--fh)}
+
+  /* Huecos libres: fichas «en blanco», como las de la tarjeta fantasma. Con el campo vacío
+     muestran el ejemplo del placeholder (TB1234) muy apagado; el placeholder real sigue en el input. */
+  .fno-t.is-ghost{background:rgba(160,150,130,.28);background:color-mix(in srgb,var(--dash) 30%,transparent);color:var(--muted);
+    box-shadow:none;font-weight:700}
+  .fno-t.is-ghost::after{background:rgba(160,150,130,.6);background:color-mix(in srgb,var(--dash) 70%,transparent)}
+
+  /* Selección: la ficha se invierte (crema con tinta marina) */
+  .fno-t.is-sel{background:var(--flap-ink);color:var(--flap);box-shadow:0 0 0 2px var(--accent)}
+
+  /* Cursor propio, en el hueco entre fichas, del alto de la ficha */
+  .fno-caret{position:absolute;top:50%;width:3px;height:calc(var(--fh) + .35rem);margin-top:calc((var(--fh) + .35rem) / -2);
+    left:calc(var(--i) * var(--fp) - 1.5px);border-radius:2px;background:var(--accent);
+    animation:fnoBlink 1.05s steps(1) .55s infinite}
+  @keyframes fnoBlink{50%{opacity:0}}
+
+  /* Error (vuelo no encontrado): fichas en rojo hasta que se vuelve a escribir */
+  .fno.is-err #flightNo{border-color:#b00020}
+  .fno.is-err .fno-t:not(.is-ghost){background:#a3122a;color:#fff}
+  .fno.is-err .fno-t:not(.is-ghost)::after{background:rgba(0,0,0,.3)}
+  [data-theme=dark] .fno.is-err #flightNo{border-color:#ff9aa8}
+  [data-theme=dark] .fno.is-err .fno-t:not(.is-ghost){background:#8c1d31}
+
+  /* Vista móvil y móvil real: fichas algo más pequeñas para que quepan con el botón al lado */
+  :root:not([data-acc=sencillo]) body.mview .fno{--fp:1.62rem;--fg:.32rem;--fh:2.05rem;--pl:.6rem}
+}
+
+/* ---------- 2. Ranura de la impresora («buscando» + la tarjeta sale impresa) ----------
+   La pone wow3.js encima del borde superior de la tarjeta solo durante ≈ 1,6 s; es aria-hidden
+   y está FUERA de #flightOut (región aria-live), así que no se anuncia nada nuevo. */
+.w3-printing{position:relative}
+.w3-slot{position:absolute;z-index:4;box-sizing:border-box;display:flex;align-items:center;gap:.85rem;padding:.5rem 1.1rem .95rem;
+  background:var(--flap);color:var(--flap-ink);border-radius:.75rem .75rem .45rem .45rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 22px -14px rgba(10,16,34,.8);pointer-events:none}
+/* la ranura por la que sale el papel */
+.w3-slot::after{content:'';position:absolute;left:.4rem;right:.4rem;bottom:.22rem;height:.3rem;border-radius:.2rem;
+  background:#05080f;box-shadow:inset 0 1px 2px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.07)}
+.w3-code{display:inline-flex;gap:3px}
+.w3-code .fno-t{position:relative;top:auto;left:auto;margin:0;--fh:1.85rem;width:1.35rem;
+  background:#0d1428;background:color-mix(in srgb,var(--flap) 70%,#000);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.09)}
+.w3-say{font-size:.85rem;font-weight:600;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-theme=dark] .w3-slot{background:#060a16;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px var(--line),0 12px 22px -14px #000}
+[data-theme=dark] .w3-code .fno-t{background:#121a30}
+/* ---------- Tarea 24: modo oscuro, fichas del número de vuelo más claras ----------
+   Antes: fichas casi negras (#0a1022) sobre el papel azul de la tarjeta, poco legibles.
+   Ahora: ficha azul pizarra clara con tinta crema (≈ 8:1), misma receta de panel de salidas
+   (bisagra, sombra interior). Los huecos vacíos y la selección también se aclaran. */
+[data-theme=dark] .fno{--flap:#3a5185;--flap-ink:#fffaf0;--flap-seam:rgba(5,10,25,.45)}
+[data-theme=dark]:not([data-acc=sencillo]) .fno{background:#26375e}   /* el campo, también más claro */
+[data-theme=dark] .fno .fno-t{box-shadow:inset 0 -2px 0 rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.16)}
+[data-theme=dark] .fno .fno-t.is-ghost{background:rgba(135,150,187,.22);color:#c9d1e2;box-shadow:inset 0 0 0 1px rgba(135,150,187,.35)}
+[data-theme=dark] .fno .fno-t.is-sel{background:#fffaf0;color:#1a2849}
+[data-theme=dark] .w3-code .fno-t{background:#3a5185;color:#fffaf0}
+@media(forced-colors:active){
+  .fno-t{border:1px solid CanvasText}
+  .fno-caret{background:CanvasText}
+  .w3-slot{border:2px solid CanvasText}
+}
+
+/* «Reducir animaciones» (habitual en ordenadores de colegios): las fichas se ven, pero nada gira ni parpadea */
+@media (prefers-reduced-motion:reduce){.fno *,.fno *::before,.fno *::after,.w3-slot *{animation:none!important;transition:none!important}}

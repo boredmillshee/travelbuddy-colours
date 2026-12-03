@@ -1,0 +1,13 @@
+/* TravelBuddy · Herramientas de desarrollador: apartado bloqueado en Configuración */
+#devPanel{border-style:dashed}
+#devPanel .dev-lbl{display:block;font-weight:700;margin:.5rem 0 .3rem}
+#devPanel .dev-row{gap:.5rem;flex-wrap:wrap;align-items:center}
+#devPanel #devCode,#devPanel #devApiKey{flex:1 1 14rem;min-width:0;padding:.6rem .75rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);color:var(--text);font:inherit}
+#devPanel #devCode:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#devPanel #devMsg:empty{display:none}
+#devPanel .dev-head{justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+#devPanel #devBox > article.panel{margin:.6rem 0 0;box-shadow:none}
+[data-acc=sencillo] #devPanel #devCode{min-height:48px;font-size:1.05rem}
+#devPanel #devApiKey{font-family:inherit;letter-spacing:.02em}
+#devPanel #devApiMsg:empty{display:none}
+[data-acc=sencillo] #devPanel #devApiKey{min-height:48px;font-size:1.05rem}

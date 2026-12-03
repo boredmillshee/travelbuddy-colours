@@ -1,0 +1,198 @@
+/* =====================================================================
+   TravelBuddy · capa «perfil» (tarea 29). Se carga después de social.css y antes de ajustes.css.
+   El Perfil como objetos de viaje: TARJETA DE VIAJERO FRECUENTE (lo único llamativo; su color es el
+   nivel), estado del título como ruta con paradas, logros como PEGATINAS DE MALETA, mapamundi como
+   MAPA DE RUTAS y foro como postales. Todo va bajo html:not([data-acc=sencillo]): el modo sencillo
+   sigue igual (lo gestiona sencillo.css). Sin animaciones.
+   ===================================================================== */
+[data-acc=sencillo] .pf-deco,[data-acc=sencillo] .pf-routes{display:none!important}
+
+html:not([data-acc=sencillo]) .pf{
+  --pf-ink:#f6f0e2;--pf-soft:rgba(246,240,226,.82);--pf-foil:#e2c58a;--pf-edge:#fffaf0;
+  --pf-ocean:var(--paper);--pf-land:#e9dfc9;--pf-stroke:#bba886;--pf-on:var(--brand);--pf-rt:var(--brand2);
+  container:pf/inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
+html[data-theme=dark]:not([data-acc=sencillo]) .pf{--pf-edge:#e9e0cf;--pf-land:#22324f;--pf-stroke:#3a4c74;--pf-on:#c25a6a;--pf-rt:#f0a8a8}
+html:not([data-acc=sencillo]) .pf>*{margin:0;min-width:0}
+html:not([data-acc=sencillo]) .pf>.hint{grid-column:1/-1;grid-row:auto}
+
+/* ---------- 1. La tarjeta de viajero frecuente (.prof) ---------- */
+html:not([data-acc=sencillo]) .pf .prof{
+  --c1:#2e3f6b;--c2:#223052;                                   /* nivel 0 · Viajero novato: azul marino */
+  position:relative;isolation:isolate;overflow:visible;display:grid;align-items:center;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"top top tier" "av name name" "av mail mail" "av tag tag" "msg msg msg" "foot foot foot";
+  column-gap:1.1rem;row-gap:0;min-height:15.5rem;padding:1.15rem 1.4rem 1.05rem;border:0;border-radius:1.1rem;color:var(--pf-ink);
+  background:
+    radial-gradient(120% 90% at 100% 0,rgba(255,255,255,.13),transparent 55%),
+    repeating-radial-gradient(circle at 115% 130%,transparent 0 9px,rgba(255,255,255,.045) 9px 10px),
+    linear-gradient(135deg,var(--c1),var(--c2));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),var(--lift)}
+html:not([data-acc=sencillo]) .pf .prof[data-tier="1"]{--c1:#8a2636;--c2:#5d0000}              /* Explorador: burdeos */
+html:not([data-acc=sencillo]) .pf .prof[data-tier="2"]{--c1:#6b1624;--c2:#3a0508}              /* Viajero curtido: burdeos hondo */
+html:not([data-acc=sencillo]) .pf .prof[data-tier="3"]{--c1:#24345c;--c2:#0f1830}              /* Trotamundos: noche */
+html:not([data-acc=sencillo]) .pf .prof[data-tier="4"]{--c1:#3a2a20;--c2:#140d0b}              /* Leyenda: negro y oro */
+html:not([data-acc=sencillo]) .pf .prof:is([data-tier="2"],[data-tier="3"],[data-tier="4"]){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pf-foil) 45%,transparent),var(--lift)}
+html:not([data-acc=sencillo]) .pf .prof>div:not(.pf-deco),html:not([data-acc=sencillo]) .pf .tb-phctl{display:contents}
+.pf-art{position:absolute;inset:auto 0 0 auto;width:62%;height:78%;z-index:-1;pointer-events:none;opacity:.22}
+.pf-art svg{width:100%;height:100%}
+.pf-art path{fill:none;stroke:var(--pf-foil);stroke-width:1.6;stroke-dasharray:5 6}
+.pf-art circle{fill:var(--pf-foil)}
+.pf-top{grid-area:top;align-self:start;margin-bottom:1rem}
+.pf-brand{display:grid;font-weight:800;font-size:1.02rem;letter-spacing:-.01em;line-height:1.15}
+.pf-brand small{font-weight:600;font-size:.74rem;letter-spacing:.06em;color:var(--pf-soft)}
+html:not([data-acc=sencillo]) .pf #perfTitle{grid-area:tier;align-self:start;justify-self:end;display:grid;justify-items:end;text-align:right;margin:0 0 1rem}
+html:not([data-acc=sencillo]) .pf #perfTitle::before{content:'Nivel';font-size:.74rem;font-weight:600;letter-spacing:.06em;color:var(--pf-soft)}
+html:not([data-acc=sencillo]) .pf #perfTitle .ttl{margin:0;padding:0;border:0;border-radius:0;color:var(--pf-foil);font-size:1.15rem;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+html:not([data-acc=sencillo]) .pf .prof:not([data-tier="2"]):not([data-tier="3"]):not([data-tier="4"]) #perfTitle .ttl{color:var(--pf-ink)}
+/* la foto del socio (sigue siendo el botón de la foto de social.js) */
+html:not([data-acc=sencillo]) .pf #avL{grid-area:av;width:5.4rem;height:5.4rem;font-size:1.6rem;background:var(--pf-ink);color:var(--brand);
+  box-shadow:0 0 0 3px rgba(246,240,226,.9),0 0 0 6px rgba(255,255,255,.12)}
+html:not([data-acc=sencillo]) .pf #avL.tb-avbtn::after{background:var(--paper);border-color:var(--pf-ink);color:var(--text)}
+html:not([data-acc=sencillo]) .pf #avL.tb-avbtn:focus-visible{outline:3px solid var(--pf-foil);outline-offset:6px}
+html:not([data-acc=sencillo]) .pf #avL.tb-avbtn:hover{box-shadow:0 0 0 3px var(--pf-ink),0 0 0 7px rgba(255,255,255,.28)}
+html:not([data-acc=sencillo]) .pf #perfName{grid-area:name;align-self:end;margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--pf-ink);overflow-wrap:anywhere}
+html:not([data-acc=sencillo]) .pf #perfInfo{grid-area:mail;margin:.1rem 0 .45rem;color:var(--pf-soft);font-size:.9rem;overflow-wrap:anywhere}
+html:not([data-acc=sencillo]) .pf .prof .badge{grid-area:tag;align-self:start;background:rgba(255,255,255,.1);border-color:rgba(246,240,226,.45);color:var(--pf-ink)}
+html:not([data-acc=sencillo]) .pf #tbPhMsg{grid-area:msg;min-height:0;margin:.5rem 0 0;color:var(--pf-ink)}
+html:not([data-acc=sencillo]) .pf #tbPhMsg:empty{margin:0}
+html:not([data-acc=sencillo]) .pf #tbPhMsg.bad{color:#ffd9cf}
+html:not([data-acc=sencillo]) .pf .tb-phmenu{grid-area:av;position:absolute;left:0;top:calc(100% + .7rem);align-self:start;color:var(--text)}
+.pf-foot{grid-area:foot;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-top:1.1rem}
+.pf-no{font:600 1.02rem/1 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;letter-spacing:.16em;color:var(--pf-ink);
+  text-shadow:0 1px 0 rgba(0,0,0,.35),0 -1px 0 rgba(255,255,255,.18);white-space:nowrap}
+.pf-pips{display:flex;gap:.3rem}
+.pf-pips i{width:1.15rem;height:.32rem;border-radius:1px;background:rgba(246,240,226,.25)}
+.pf-pips i.on{background:var(--pf-foil)}
+.pf .prof:not([data-tier="2"]):not([data-tier="3"]):not([data-tier="4"]) .pf-pips i.on{background:var(--pf-ink)}
+
+/* ---------- 2. Cifras: una línea de extracto, sin cajas ---------- */
+html:not([data-acc=sencillo]) .pf #perfStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;padding:0;overflow:visible;
+  border-top:1px dashed var(--perf);border-bottom:1px dashed var(--perf)}
+html:not([data-acc=sencillo]) .pf #perfStats div{min-width:0;padding:.7rem .9rem;border:0;border-radius:0;background:none;font-size:.82rem;color:var(--muted)}
+html:not([data-acc=sencillo]) .pf #perfStats div:nth-child(even){border-left:1px dashed var(--perf)}
+html:not([data-acc=sencillo]) .pf #perfStats div:nth-child(n+3){border-top:1px dashed var(--perf)}
+html:not([data-acc=sencillo]) .pf #perfStats b{font-size:1.3rem;color:var(--text)}
+
+/* ---------- 3. Tu título: la ruta hacia el siguiente nivel ---------- */
+html:not([data-acc=sencillo]) .pf #rankCard{container:pfr/inline-size;background:var(--paper)}
+html:not([data-acc=sencillo]) .pf #rankCard .rank{font-size:1.35rem;margin:.1rem 0 .3rem}
+html:not([data-acc=sencillo]) .pf #rankCard .bar-i{height:.45rem;margin:.6rem 0 .2rem;background:none;border:0;border-radius:0;overflow:visible;
+  background-image:linear-gradient(90deg,var(--dash) 60%,transparent 0);background-size:9px 2px;background-repeat:repeat-x;background-position:0 50%}
+html:not([data-acc=sencillo]) .pf #rankCard .bar-i i{position:relative;height:3px;margin-top:calc(.225rem - 1.5px);background:var(--pf-on);border-radius:2px;transition:none}
+html:not([data-acc=sencillo]) .pf #rankCard .bar-i i::after{content:'';position:absolute;right:-.45rem;top:50%;width:.6rem;height:.6rem;margin-top:-.3rem;border-radius:50%;background:var(--paper);border:3px solid var(--pf-on)}
+html:not([data-acc=sencillo]) .pf .ranks{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem;margin:1rem 0 .6rem}
+html:not([data-acc=sencillo]) .pf .ranks::before{content:'';position:absolute;left:10%;right:10%;top:.4rem;border-top:2px dotted var(--perf)}
+html:not([data-acc=sencillo]) .pf .ranks span{position:relative;display:grid;justify-items:center;gap:.35rem;padding:0;border:0;border-radius:0;background:none;
+  font-size:.72rem;font-weight:700;line-height:1.25;text-align:center;color:var(--muted)}
+html:not([data-acc=sencillo]) .pf .ranks span::before{content:'';width:.8rem;height:.8rem;border-radius:50%;background:var(--paper);border:2px solid var(--perf)}
+html:not([data-acc=sencillo]) .pf .ranks span.on{color:var(--text)}
+html:not([data-acc=sencillo]) .pf .ranks span.on::before{background:var(--pf-on);border-color:var(--pf-on)}
+@container pfr (max-width:26rem){
+  html:not([data-acc=sencillo]) .pf .ranks{grid-template-columns:1fr;gap:.45rem}
+  html:not([data-acc=sencillo]) .pf .ranks::before{left:.35rem;right:auto;top:.5rem;bottom:.5rem;border-top:0;border-left:2px dotted var(--perf)}
+  html:not([data-acc=sencillo]) .pf .ranks span{display:flex;justify-items:start;align-items:center;gap:.6rem;text-align:left;font-size:.8rem}
+}
+
+/* ---------- 4. Mapa de rutas ---------- */
+html:not([data-acc=sencillo]) .pf .wmap{border:1px solid var(--line);border-radius:var(--r-tile);
+  background:var(--pf-ocean) linear-gradient(color-mix(in srgb,var(--perf) 22%,transparent) 1px,transparent 1px) 0 0/100% 12.5%}
+html:not([data-acc=sencillo]) .pf .wmap .land{fill:var(--pf-land);stroke:var(--pf-stroke);stroke-width:.4}
+html:not([data-acc=sencillo]) .pf .wmap .c{fill:color-mix(in srgb,var(--pf-land) 70%,var(--paper));stroke:var(--pf-stroke);stroke-width:.4;transition:none}
+html:not([data-acc=sencillo]) .pf .wmap .c:hover{fill:color-mix(in srgb,var(--pf-on) 25%,var(--pf-land))}
+html:not([data-acc=sencillo]) .pf .wmap .c.on{fill:var(--pf-on)}
+.pf-routes{pointer-events:none}
+.pf-rt{fill:none;stroke:var(--pf-rt);stroke-width:.8;stroke-dasharray:2.2 1.6;stroke-linecap:round}
+.pf-end{fill:var(--paper);stroke:var(--pf-rt);stroke-width:.7}
+.pf-hub{fill:var(--pf-rt);stroke:var(--paper);stroke-width:.8}
+.pf-hubt{font:800 4.4px 'Plus Jakarta Sans',sans-serif;fill:var(--text);letter-spacing:.2px}
+html:not([data-acc=sencillo]) .pf #myMap2 button{border-width:1.5px;font-size:.85rem;padding:.4rem .85rem}
+html:not([data-acc=sencillo]) .pf #myMap2 button[aria-pressed=true]{border-width:1.5px}
+html[data-theme=dark]:not([data-acc=sencillo]) .pf #myMap2 button[aria-pressed=true]{background:#8a2636;border-color:#8a2636}
+
+/* ---------- 5. Logros: pegatinas de maleta ---------- */
+html:not([data-acc=sencillo]) .pf>h3.sub{margin-top:.6rem}
+html:not([data-acc=sencillo]) .pf .achs{grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:1.5rem 1.3rem;padding:.4rem .3rem .6rem}
+html:not([data-acc=sencillo]) .pf .ac{display:grid;grid-template-columns:auto 1fr;align-content:start;gap:.3rem .65rem;padding:1.05rem 1.15rem 1rem;opacity:1}
+html:not([data-acc=sencillo]) .pf .ac .ic{grid-row:1/span 2;align-self:center;font-size:1.9rem;line-height:1}
+html:not([data-acc=sencillo]) .pf .ac h4{grid-column:2;font-size:1rem;line-height:1.2;letter-spacing:-.01em}
+html:not([data-acc=sencillo]) .pf .ac .badge{grid-column:2;grid-row:2;align-self:start;font-size:.68rem}
+html:not([data-acc=sencillo]) .pf .ac :is(p,.bar-i,small){grid-column:1/-1;margin:0}
+html:not([data-acc=sencillo]) .pf .ac p{margin-top:.35rem;font-size:.82rem}
+html:not([data-acc=sencillo]) .pf .ac .bar-i{height:.4rem}
+html:not([data-acc=sencillo]) .pf .ac small{font-size:.75rem;font-weight:600}
+/* conseguidas: tres troqueles que se alternan, con su borde blanco de pegatina */
+html:not([data-acc=sencillo]) .pf .ac.ok{--s-bg:#7a1f2e;--s-ink:#f6f0e2;border:0;border-radius:1.1rem;background:var(--s-bg);color:var(--s-ink);transform:rotate(-1.6deg);
+  box-shadow:0 0 0 5px var(--pf-edge),0 8px 18px -8px rgba(34,20,20,.55);outline:1.5px dashed color-mix(in srgb,var(--s-ink) 55%,transparent);outline-offset:-8px}
+html:not([data-acc=sencillo]) .pf .ac.ok:nth-child(3n+2){--s-bg:#223052;border-radius:2.6rem;transform:rotate(1.3deg)}
+html:not([data-acc=sencillo]) .pf .ac.ok:nth-child(3n){--s-bg:#f3e4c0;--s-ink:#5d0000;border-radius:.35rem;transform:rotate(-.6deg);outline:3px double #5d0000;outline-offset:-9px}
+html:not([data-acc=sencillo]) .pf .ac.ok :is(h4,.muted,small){color:inherit}
+html:not([data-acc=sencillo]) .pf .ac.ok .badge{background:none;border:1.5px solid currentColor;color:inherit}
+html:not([data-acc=sencillo]) .pf .ac.ok .bar-i{background:color-mix(in srgb,var(--s-ink) 22%,transparent);border:0}
+html:not([data-acc=sencillo]) .pf .ac.ok .bar-i i{background:var(--s-ink);transition:none}
+/* pendientes: el hueco troquelado vacío, sin color ni giro */
+html:not([data-acc=sencillo]) .pf .ac.lock{border:2px dashed color-mix(in srgb,var(--muted) 50%,transparent);border-radius:1.1rem;background:transparent;box-shadow:none}
+html:not([data-acc=sencillo]) .pf .ac.lock:nth-child(3n+2){border-radius:2.6rem}
+html:not([data-acc=sencillo]) .pf .ac.lock:nth-child(3n){border-radius:.35rem}
+html:not([data-acc=sencillo]) .pf .ac.lock .ic{filter:grayscale(1);opacity:.55}
+html:not([data-acc=sencillo]) .pf .ac.lock h4{opacity:1;color:var(--muted)}
+html:not([data-acc=sencillo]) .pf .ac.lock .badge{background:none;color:var(--muted)}
+html:not([data-acc=sencillo]) .pf .ac.lock .bar-i i{transition:none}
+
+/* ---------- 6. Foro: mis postales ---------- */
+html:not([data-acc=sencillo]) .pf #myPosts{display:grid;gap:.7rem}
+html:not([data-acc=sencillo]) .pf #myPosts .it{position:relative;display:grid;gap:.2rem;padding:1.05rem 1rem .8rem;border:1px solid var(--line);border-radius:var(--r-tile);background:var(--paper);overflow:hidden}
+html:not([data-acc=sencillo]) .pf #myPosts .it::before{content:'';position:absolute;inset:0 0 auto;height:5px;
+  background:repeating-linear-gradient(-45deg,var(--air1) 0 9px,transparent 9px 14px,var(--air2) 14px 23px,transparent 23px 28px)}
+html:not([data-acc=sencillo]) .pf #myPosts .it small{color:var(--muted)}
+html:not([data-acc=sencillo]) .pf #myPosts>p.muted{position:relative;padding:1rem 4.6rem 1rem 1rem;border:1.5px dashed var(--perf);border-radius:var(--r-tile)}
+html:not([data-acc=sencillo]) .pf #myPosts>p.muted::after{content:'';position:absolute;right:1rem;top:50%;width:2.4rem;height:2.8rem;margin-top:-1.4rem;border:1.5px dashed var(--perf);border-radius:.2rem}
+
+/* ---------- 7. Acciones: tranquilas, cerrar sesión aparte ---------- */
+html:not([data-acc=sencillo]) .pf .pf-acts{background:none;border:0;border-top:1px dashed var(--perf);border-radius:0;padding:1rem 0 0}
+html:not([data-acc=sencillo]) .pf .pf-acts .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+html:not([data-acc=sencillo]) .pf .pf-acts #logout{margin-left:auto}
+
+/* ---------- 8. Disposición: en PC, tarjeta y título lado a lado ---------- */
+/* (el contenedor no puede consultarse a sí mismo: la rejilla de la sección va por media query) */
+@media (min-width:1000px){
+  html:not([data-acc=sencillo]) body:not(.mview) .pf{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:1.4rem}
+  html:not([data-acc=sencillo]) body:not(.mview) .pf>:not(.prof):not(#rankCard){grid-column:1/-1}
+  html:not([data-acc=sencillo]) body:not(.mview) .pf>.prof{grid-column:1;grid-row:1}
+  html:not([data-acc=sencillo]) body:not(.mview) .pf>#rankCard{grid-column:2;grid-row:1;align-self:stretch;margin:0}
+}
+@container pf (min-width:40rem){
+  html:not([data-acc=sencillo]) .pf #perfStats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html:not([data-acc=sencillo]) .pf #perfStats div:nth-child(n){border-top:0;border-left:1px dashed var(--perf)}
+  html:not([data-acc=sencillo]) .pf #perfStats div:first-child{border-left:0}
+}
+/* Pantallas estrechas (vista 📱 y móvil real) */
+@container pf (max-width:30rem){
+  html:not([data-acc=sencillo]) .pf .prof{min-height:0;padding:1rem 1.05rem .95rem;column-gap:.85rem}
+  html:not([data-acc=sencillo]) .pf #avL{width:4.3rem;height:4.3rem;font-size:1.25rem}
+  html:not([data-acc=sencillo]) .pf #perfName{font-size:1.2rem}
+  html:not([data-acc=sencillo]) .pf #perfInfo{font-size:.8rem}
+  html:not([data-acc=sencillo]) .pf #perfTitle .ttl{font-size:.95rem}
+  .pf-top,html:not([data-acc=sencillo]) .pf #perfTitle{margin-bottom:.8rem}
+  .pf-no{font-size:.82rem;letter-spacing:.12em}
+  .pf-pips i{width:.8rem}
+  html:not([data-acc=sencillo]) .pf .achs{grid-template-columns:1fr 1fr;gap:1rem .8rem;padding:.3rem .15rem .4rem}
+  html:not([data-acc=sencillo]) .pf .ac{grid-template-columns:1fr;padding:.85rem .8rem .8rem;gap:.25rem}
+  html:not([data-acc=sencillo]) .pf .ac .ic{grid-row:auto;font-size:1.5rem}
+  html:not([data-acc=sencillo]) .pf .ac :is(h4,.badge){grid-column:1;grid-row:auto}
+  html:not([data-acc=sencillo]) .pf .ac h4{font-size:.86rem}
+  html:not([data-acc=sencillo]) .pf .ac p{font-size:.74rem;margin-top:.15rem}
+  html:not([data-acc=sencillo]) .pf .ac small{font-size:.68rem}
+  html:not([data-acc=sencillo]) .pf .ac.ok:nth-child(3n+2),html:not([data-acc=sencillo]) .pf .ac.lock:nth-child(3n+2){border-radius:1.6rem}
+}
+@media (forced-colors:active){
+  html:not([data-acc=sencillo]) .pf .prof{border:2px solid CanvasText}
+  .pf-art,.pf-pips{display:none}
+  html:not([data-acc=sencillo]) .pf .ac{transform:none!important}
+}
+/* Correcciones tras QA */
+/* Logros en PC: el emoji medía más que su columna y se montaba sobre el título */
+html:not([data-acc=sencillo]) .pf .ac .ic{width:auto;min-width:2.4rem;text-align:center}
+/* Nombres de los títulos bajo la ruta de progreso: el nombre en su línea y el número debajo, sin partir «Explorador / · 2» */
+html:not([data-acc=sencillo]) .pf .ranks span{text-wrap:balance;word-break:normal;overflow-wrap:normal;hyphens:none}
+/* Modo oscuro: la tarjeta azul del primer nivel se separa del fondo con un filo claro */
+html[data-theme=dark]:not([data-acc=sencillo]) .pf .prof:not([data-tier]),html[data-theme=dark]:not([data-acc=sencillo]) .pf .prof[data-tier="0"]{box-shadow:inset 0 0 0 1px rgba(255,248,236,.28),0 10px 26px rgba(0,0,0,.35)}

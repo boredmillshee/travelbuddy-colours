@@ -1,0 +1,107 @@
+/* =====================================================================
+   TravelBuddy · capa «social» (tarea 23). Se carga después de wow3.css y antes de sencillo.css.
+   Quitar su <link> (y el <script> de js/social.js) en index.html devuelve el foro, el perfil
+   y la pantalla de acceso exactamente a como estaban.
+   Idea: cada pregunta del foro es una POSTAL de correo aéreo (franja burdeos/marino, sello con la
+   categoría, matasellos en el avatar); los filtros son ETIQUETAS DE EQUIPAJE. Acceso: el billete se corta.
+   ===================================================================== */
+:root{--air1:var(--brand);--air2:var(--navy);--stamp-ink:var(--brand)}
+[data-theme=dark]{--air1:#c25a6a;--air2:#7f93c4;--stamp-ink:#f0a8a8}
+
+/* ---------- 1. La postal ---------- */
+.post{position:relative;background:var(--paper,var(--card));padding-top:1.45rem}
+.post::before{content:'';position:absolute;inset:0 0 auto;height:6px;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;
+  background:repeating-linear-gradient(-45deg,var(--air1) 0 9px,transparent 9px 14px,var(--air2) 14px 23px,transparent 23px 28px)}
+.post.tb-st>.who:first-child{padding-right:5.6rem}
+.post h4{letter-spacing:-.01em}
+/* Matasellos: el avatar lleva un aro discontinuo, como el sello de correos sobre la postal */
+.post .av{outline:1.5px dashed var(--perf,var(--line));outline-offset:2px;flex:none}
+/* Respuestas: el hilo es la línea perforada del billete, no una raya */
+.rp{border-left:0;padding-left:1.1rem;background:radial-gradient(circle,var(--perf,var(--line)) 1.3px,transparent 1.7px) 0 0/3px 9px repeat-y}
+
+/* Sello con la categoría (texto real: lo lee el lector de pantalla después del autor) */
+.tb-stamp{position:absolute;top:1.05rem;right:1rem;display:block;padding:4px;background:var(--card);color:var(--stamp-ink);transform:rotate(3deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 2.4px,#0000 92%,#000) -3.5px -3.5px/7px 7px round;
+  mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 2.4px,#0000 92%,#000) -3.5px -3.5px/7px 7px round;
+  filter:drop-shadow(0 1px 0 rgba(34,48,82,.25))}
+.tb-stamp>span{display:grid;justify-items:center;gap:.1rem;min-width:4rem;padding:.35rem .4rem .3rem;border:1.5px solid currentColor;font:800 .68rem/1.1 'Plus Jakarta Sans',sans-serif;text-align:center}
+.tb-stamp i{font-style:normal;font-size:1.15rem;line-height:1}
+[data-theme=dark] .tb-stamp{background:#22325a}
+/* Hueco del sello en «Haz una pregunta»: muestra la categoría elegida antes de publicar */
+#postForm{position:relative}
+.tb-slot{top:-2.6rem;right:0;pointer-events:none}
+/* En móvil el hueco del sello tapaba el final del campo «Título»: es decorativo (la categoría ya se elige
+   en su selector), así que en pantallas estrechas y en la vista 📱 no se muestra */
+@media (max-width:640px){.tb-slot{display:none}}
+body.mview .tb-slot{display:none}
+[data-sp=foro]>article.panel:has(#postForm){position:relative;background:var(--paper,var(--card));overflow:hidden}
+[data-sp=foro]>article.panel:has(#postForm)::before{content:'';position:absolute;inset:0 0 auto;height:6px;
+  background:repeating-linear-gradient(-45deg,var(--air1) 0 9px,transparent 9px 14px,var(--air2) 14px 23px,transparent 23px 28px)}
+
+/* ---------- 2. Filtros: etiquetas de equipaje ---------- */
+:root:not([data-acc=sencillo]) .fc button{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:.5rem 1rem .5rem 1.75rem}
+:root:not([data-acc=sencillo]) .fc button::before,:root:not([data-acc=sencillo]) .fc button::after{content:'';position:absolute;z-index:-1;
+  clip-path:polygon(.75rem 0,100% 0,100% 100%,.75rem 100%,0 50%)}
+:root:not([data-acc=sencillo]) .fc button::before{inset:0;background:var(--perf,var(--line))}
+:root:not([data-acc=sencillo]) .fc button::after{inset:1.5px;border-radius:0 .35rem .35rem 0;
+  background:radial-gradient(circle at .95rem 50%,var(--bg) 0 2.6px,var(--perf,var(--line)) 2.7px 3.8px,transparent 3.9px),var(--paper,var(--card));
+  clip-path:polygon(calc(.75rem - 1px) 0,100% 0,100% 100%,calc(.75rem - 1px) 100%,0 50%)}
+:root:not([data-acc=sencillo]) .fc button[aria-pressed=true]{background:none;color:#fff}
+:root:not([data-acc=sencillo]) .fc button[aria-pressed=true]::before{background:var(--brand)}
+:root:not([data-acc=sencillo]) .fc button[aria-pressed=true]::after{background:radial-gradient(circle at .95rem 50%,var(--bg) 0 2.6px,#f6f0e2 2.7px 3.8px,transparent 3.9px),var(--brand)}
+[data-theme=dark]:not([data-acc=sencillo]) .fc button[aria-pressed=true]{color:#1b1414}
+[data-theme=dark]:not([data-acc=sencillo]) .fc button[aria-pressed=true]::before{background:var(--stamp-ink)}
+[data-theme=dark]:not([data-acc=sencillo]) .fc button[aria-pressed=true]::after{background:radial-gradient(circle at .95rem 50%,var(--bg) 0 2.6px,#1b1414 2.7px 3.8px,transparent 3.9px),var(--stamp-ink)}
+:root:not([data-acc=sencillo]) .fc button:hover:not([aria-pressed=true])::before{background:var(--brand)}
+
+/* ---------- 3. Vista móvil ---------- */
+body.mview .post{padding-top:1.2rem}
+body.mview .post.tb-st>.who:first-child{padding-right:4.4rem}
+body.mview .tb-stamp{top:.85rem;right:.7rem}
+body.mview .tb-stamp>span{min-width:3.2rem;font-size:.6rem;padding:.25rem .3rem}
+body.mview .tb-stamp i{font-size:.95rem}
+:root:not([data-acc=sencillo]) body.mview .fc button{padding-left:1.55rem}
+
+/* ---------- 4. Foto de perfil ---------- */
+.tb-ph{color:transparent!important;font-size:0!important}
+.avatar.tb-ph{border-color:var(--line)}
+.tb-phctl{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.7rem}
+.tb-phctl .btn{font:700 .85rem 'Plus Jakarta Sans',sans-serif;padding:.55rem 1rem;line-height:1.2}
+.tb-phctl label.btn{cursor:pointer;display:inline-flex;align-items:center}
+.tb-phctl input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+.tb-phctl small{flex-basis:100%;min-height:1em}
+.tb-phctl small.bad{color:var(--accent);font-weight:700}
+/* El modo sencillo oculta el círculo de iniciales; si hay foto, se muestra (ayuda a reconocer la cuenta) */
+[data-acc=sencillo] #avL.tb-ph,[data-acc=sencillo] #avL.tb-avbtn{display:grid!important}
+[data-acc=sencillo] .tb-phctl input:focus-visible+label{outline:4px solid var(--focus,var(--accent));outline-offset:3px}
+
+/* ---------- 5. Acceso: el billete que se corta ---------- */
+.tb-cut{position:fixed;left:0;right:0;z-index:10000;pointer-events:none;margin:0}
+.tb-cut .authbox{position:absolute!important;margin:0!important;animation:none!important;will-change:transform,opacity}
+
+/* ---------- 6. Modo sencillo y movimiento reducido ---------- */
+[data-acc=sencillo] .post::before,[data-acc=sencillo] [data-sp=foro]>article.panel::before{content:none}
+[data-acc=sencillo] .post{padding-top:1.1rem;background:var(--card)}
+[data-acc=sencillo] .rp{background:none;border-left:4px solid var(--line)}
+[data-acc=sencillo] .tb-stamp{position:static;display:inline-block;transform:none;-webkit-mask:none;mask:none;filter:none;padding:0;margin:.3rem 0 0;background:none;color:var(--text)}
+[data-acc=sencillo] .tb-stamp>span{display:inline-flex;gap:.4rem;align-items:center;min-width:0;padding:.2rem .6rem;border:2px solid var(--line);border-radius:.5rem;font-size:.9rem}
+[data-acc=sencillo] .tb-stamp i{font-size:1rem}
+[data-acc=sencillo] .post.tb-st>.who:first-child{padding-right:0}
+[data-acc=sencillo] .tb-slot{display:none}
+@media (forced-colors:active){.post::before,.tb-stamp{forced-color-adjust:auto}.tb-stamp{-webkit-mask:none;mask:none}}
+
+/* Foto de perfil: se pulsa el círculo del avatar (sin botones debajo) */
+.prof{position:relative}
+#avL.tb-avbtn{cursor:pointer;position:relative}
+#avL.tb-avbtn::after{content:'📷';position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;
+  background:var(--card);border:2px solid var(--line);font-size:.8rem;line-height:1}
+#avL.tb-avbtn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#avL.tb-avbtn:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)}
+.tb-phmenu{position:absolute;z-index:20;left:1rem;top:calc(100% - .5rem);display:grid;min-width:11rem;padding:.3rem;background:var(--card);
+  border:1px solid var(--line);border-radius:.7rem;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.tb-phmenu[hidden]{display:none}
+.tb-phmenu button{all:unset;box-sizing:border-box;padding:.65rem .8rem;border-radius:.5rem;cursor:pointer;font:600 .92rem 'Plus Jakarta Sans',sans-serif;color:var(--text)}
+.tb-phmenu button:hover,.tb-phmenu button:focus-visible{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.tb-phmenu button:focus-visible{outline:2px solid var(--accent)}
+.tb-phmenu button[data-ph=quitar]{color:var(--accent)}
+[data-acc=sencillo] .tb-phmenu button{font-size:1.05rem;padding:.9rem 1rem;min-height:48px}

@@ -1,0 +1,117 @@
+/* =====================================================================
+   TravelBuddy · capa «colores» (carpeta «prueba color»).
+   Tres combinaciones de color elegibles en Configuración → Colores de la app:
+     · clásico  (burdeos y crema, el diseño original: no hace falta tocar nada)
+     · sky      (azules claros)
+     · matcha   (marrones cozy suaves y verdes pastel)
+   Funciona con el atributo <html data-palette="clasico|sky|matcha"> (js/colores.js).
+   Cada paleta redefine las mismas variables que ya usaba la app, en claro y en oscuro, y
+   sustituye los pocos colores que estaban escritos a mano. Para quitarla: borra el <link>
+   de este archivo y el <script> de js/colores.js de index.html.
+   Generado a partir de una tabla de paletas; edita los valores a mano sin miedo.
+   ===================================================================== */
+
+/* ---------- Sky · azules claros ---------- */
+/* Variables · claro */
+html[data-palette=sky]{--mbg:#e3eef7;--mbld:#f2f8fc;--mroad:#ffffff;--mline:#c3d7e6;--route:#1a73e8;--bg:#eaf4fb;--side:#dcecf8;--card:#f7fbff;--line:#bcd6ea;--text:#12283d;--muted:#46607a;--brand:#1f68a6;--brand2:#2a7bbd;--navy:#164a78;--accent:#1a5d98;--alt:#e1eef8;--paper:#fcfeff;--stub:#eef6fc;--perf:#9fc0da;--dash:#b5d0e5;--flap:#164a78;--flap-ink:#eef6fc;--flap-seam:rgba(8,30,56,.55);--lift:0 1px 0 rgba(31,104,166,.12),0 18px 34px -18px rgba(22,74,120,.45);--sec:var(--navy);--w2-page:#f4faff;--w2-visa:#ffffff;--w2-guil-a:rgba(31,104,166,.08);--w2-guil-b:rgba(22,74,120,.06);--w2-fold:rgba(22,74,120,.10);--w2-stitch:rgba(31,104,166,.4);--w2-ink:#1f68a6;--w2-cover:var(--brand);--w2-sign:var(--navy);--w2-sign-flap:#0f3556;--w2-cord:var(--navy);--w2-eyelet:#cfe3f2;--w2-stamp-m:#d6eaf8;--w2-stamp-paper:#ffffff;--pin:var(--brand2);--air1:var(--brand);--air2:var(--navy);--stamp-ink:var(--brand);--v-b1:#1f68a6;--v-b2:#2a7bbd;--v-b3:#1a4f80;--v-n1:#1d4f7d;--v-n2:#2a5f8f;--v-n3:#123a5e;--v-sky0:#eaf4fb;--v-sky1:#bfe0f5;--v-sky2:#7ec0ea;--v-fog:#dbeaf4;--v-hill:#9ab9d3;--v-route:#2a7bbd;}
+/* Variables · oscuro */
+html[data-palette=sky][data-theme=dark]{--mbg:#0f2438;--mbld:#163049;--mroad:#24455f;--mline:#2f5675;--route:#8ab4f8;--bg:#0b1a2b;--side:#0e2036;--card:#112a43;--line:#1f4263;--text:#e8f4fd;--muted:#9fbdd6;--brand:#1f68a6;--brand2:#2a7bbd;--navy:#1c4f7d;--accent:#8fcaf5;--alt:#12304d;--paper:#143250;--stub:#102a44;--perf:#2f5675;--dash:#2f5675;--flap:#08182a;--flap-ink:#e8f4fd;--flap-seam:rgba(255,255,255,.10);--lift:0 1px 0 rgba(143,202,245,.10),0 18px 34px -18px rgba(0,0,0,.75);--sec:var(--navy);--w2-page:#11273f;--w2-visa:#17314d;--w2-guil-a:rgba(143,202,245,.07);--w2-guil-b:rgba(159,189,214,.06);--w2-fold:rgba(0,0,0,.32);--w2-stitch:rgba(143,202,245,.45);--w2-ink:#8fcaf5;--w2-cover:#1b5486;--w2-sign:var(--navy);--w2-sign-flap:#08182a;--w2-cord:#9fbdd6;--w2-eyelet:#24425f;--w2-stamp-m:#cfe3f2;--w2-stamp-paper:#e6f1fa;--pin:var(--brand2);--air1:#4a9bd8;--air2:#8fb4dc;--stamp-ink:#8fcaf5;--v-b1:#1f68a6;--v-b2:#2a7bbd;--v-b3:#1a4f80;--v-n1:#1c4f7d;--v-n2:#2a5f8f;--v-n3:#123a5e;--v-sky0:#2c4a6b;--v-sky1:#14304f;--v-sky2:#08182b;--v-fog:#14283d;--v-hill:#27425f;--v-route:#6cb4ec;--plane:var(--accent);--band:var(--brand2)}
+/* Modo sencillo: mismos fondos lisos y contraste alto, con los tonos de la paleta */
+html[data-palette=sky][data-acc=sencillo]{--card:#ffffff;--bg:#f1f8fd;--side:#e3f0fa;--alt:#e6f2fb;--text:#0d1f30;--muted:#2d4358;--line:#4f7090;--paper:var(--card);--focus:var(--brand)}
+html[data-palette=sky][data-theme=dark][data-acc=sencillo]{--bg:#0b1a2b;--card:#12304d;--side:#0e2036;--alt:#163a5c;--paper:#12304d;--text:#f1f8fd;--muted:#d3e6f5;--line:#7fa6c9;--focus:#ffd28a}
+/* Tintes y piezas que tenían el burdeos escrito a mano */
+html[data-palette=sky] .avatar{background:color-mix(in srgb,var(--brand) 16%,#fff);color:var(--brand)}
+html[data-palette=sky] .mini i{background:color-mix(in srgb,var(--brand) 20%,transparent)}
+html[data-palette=sky] .authwrap{background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--brand) 33%,transparent),transparent 55%),var(--bg)}
+html[data-palette=sky] .zone.on{fill:color-mix(in srgb,var(--brand) 27%,transparent)}
+html[data-palette=sky] .sg{background:var(--navy)}
+html[data-palette=sky] .bd{border-color:var(--brand)}
+html[data-palette=sky] .bd b{color:var(--brand)}
+html[data-palette=sky] .steps button[aria-current=step]{background:color-mix(in srgb,var(--brand) 20%,transparent)}
+html[data-palette=sky] .phone{box-shadow:0 30px 70px #000a,0 0 70px color-mix(in srgb,var(--brand) 40%,transparent)}
+html[data-palette=sky] .rt{background:linear-gradient(90deg,color-mix(in srgb,var(--brand2) 0%,transparent),color-mix(in srgb,var(--brand2) 90%,transparent) 12%,color-mix(in srgb,var(--brand2) 90%,transparent) 88%,color-mix(in srgb,var(--brand2) 0%,transparent))}
+html[data-palette=sky] .pin3{background:var(--brand2)}
+html[data-palette=sky] .svbk{background:color-mix(in srgb,var(--brand2) 87%,transparent)}
+html[data-palette=sky] .rad[aria-checked=true]{background:color-mix(in srgb,var(--brand) 13%,transparent)}
+html[data-palette=sky] .nextf{box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 33%,transparent)}
+html[data-palette=sky] .mp-arr,html[data-palette=sky] .mp-go{background:var(--paper);color:var(--navy)}
+html[data-palette=sky] .mp-arr{color:var(--navy)}
+html[data-palette=sky][data-theme=dark] .mp-sign{background:color-mix(in srgb,var(--bg) 70%,#000);border-color:var(--line)}
+html[data-palette=sky] #vp.v3-on{background:var(--v-fog)}
+html[data-palette=sky][data-theme=dark] .tb-stamp{background:#1b3a5c}
+html[data-palette=sky][data-theme=dark] .fno{--flap:#2f6a9f;--flap-ink:#fffaf0}
+html[data-palette=sky][data-theme=dark]:not([data-acc=sencillo]) .fno{background:#1b3b5c}
+html[data-palette=sky][data-theme=dark] .fno .fno-t.is-sel{background:#fffaf0;color:#12304d}
+html[data-palette=sky][data-theme=dark] .w3-code .fno-t{background:#2f6a9f;color:#fffaf0}
+/* Perfil: tarjeta de viajero, mapamundi y logros */
+html[data-palette=sky]:not([data-acc=sencillo]) .pf{--pf-edge:#fffaf0;--pf-land:#dcebf6;--pf-stroke:#9fbfd8;--pf-on:var(--brand);--pf-rt:var(--brand2)}
+html[data-palette=sky][data-theme=dark]:not([data-acc=sencillo]) .pf{--pf-edge:#dcecf8;--pf-land:#1b3a5a;--pf-stroke:#2f5675;--pf-on:#4a9bd8;--pf-rt:#8fcaf5}
+html[data-palette=sky]:not([data-acc=sencillo]) .pf .prof{--c1:#3a7fba;--c2:#1f5a90}
+html[data-palette=sky]:not([data-acc=sencillo]) .pf .prof[data-tier="1"]{--c1:#2f72ae;--c2:#174b7c}
+html[data-palette=sky]:not([data-acc=sencillo]) .pf .prof[data-tier="2"]{--c1:#255f96;--c2:#0f3a63}
+html[data-palette=sky]:not([data-acc=sencillo]) .pf .prof[data-tier="3"]{--c1:#1d4a80;--c2:#0b2748}
+html[data-palette=sky]:not([data-acc=sencillo]) .pf .prof[data-tier="4"]{--c1:#123a58;--c2:#06182a}
+html[data-palette=sky][data-theme=dark]:not([data-acc=sencillo]) .pf #myMap2 button[aria-pressed=true]{background:var(--brand2);border-color:var(--brand2)}
+html[data-palette=sky]:not([data-acc=sencillo]) .pf .ac.ok{--s-bg:var(--brand2)}
+html[data-palette=sky]:not([data-acc=sencillo]) .pf .ac.ok:nth-child(3n+2){--s-bg:var(--navy)}
+html[data-palette=sky]:not([data-acc=sencillo]) .pf .ac.ok:nth-child(3n){--s-bg:#dcecf8;--s-ink:var(--navy);outline-color:var(--navy)}
+
+/* ---------- Matcha · marrones cozy y verdes pastel ---------- */
+/* Variables · claro */
+html[data-palette=matcha]{--mbg:#ebe8da;--mbld:#f6f3e8;--mroad:#fffdf6;--mline:#d3ccb4;--route:#5c7647;--bg:#f3eee2;--side:#e4ead7;--card:#fbf8ef;--line:#d3cbb2;--text:#3a2e25;--muted:#6a5b4d;--brand:#5a7345;--brand2:#86694c;--navy:#4d3b2d;--accent:#4f6a3c;--alt:#ece9d8;--paper:#fdfbf4;--stub:#f4f0e1;--perf:#bdb591;--dash:#cdc5a8;--flap:#4d3b2d;--flap-ink:#f6f0e2;--flap-seam:rgba(40,28,18,.55);--lift:0 1px 0 rgba(90,115,69,.12),0 18px 34px -18px rgba(77,59,45,.45);--sec:var(--navy);--w2-page:#faf6e9;--w2-visa:#fffdf6;--w2-guil-a:rgba(90,115,69,.08);--w2-guil-b:rgba(134,105,76,.07);--w2-fold:rgba(77,59,45,.10);--w2-stitch:rgba(90,115,69,.4);--w2-ink:#7b5b3f;--w2-cover:var(--brand);--w2-sign:var(--navy);--w2-sign-flap:#3a2c20;--w2-cord:var(--navy);--w2-eyelet:#ddd5b6;--w2-stamp-m:#eadfc0;--w2-stamp-paper:#fffdf6;--pin:var(--brand2);--air1:var(--brand);--air2:var(--navy);--stamp-ink:var(--brand);--v-b1:#5a7345;--v-b2:#86694c;--v-b3:#4a5e3a;--v-n1:#4d3b2d;--v-n2:#6a5340;--v-n3:#3a2c20;--v-sky0:#f1ecdc;--v-sky1:#dfe6c8;--v-sky2:#b8cf9d;--v-fog:#e9e8d6;--v-hill:#a8b88c;--v-route:#86694c;}
+/* Variables · oscuro */
+html[data-palette=matcha][data-theme=dark]{--mbg:#26231b;--mbld:#302c22;--mroad:#463f31;--mline:#574f3d;--route:#b9d19a;--bg:#1f1c16;--side:#25231a;--card:#2c2920;--line:#453f30;--text:#f1ead9;--muted:#bdb49e;--brand:#5a7345;--brand2:#86694c;--navy:#5a4636;--accent:#bcd39d;--alt:#2a271e;--paper:#302c22;--stub:#28251c;--perf:#574f3d;--dash:#574f3d;--flap:#1a1812;--flap-ink:#f1ead9;--flap-seam:rgba(255,255,255,.10);--lift:0 1px 0 rgba(188,211,157,.10),0 18px 34px -18px rgba(0,0,0,.75);--sec:var(--navy);--w2-page:#26241b;--w2-visa:#302d22;--w2-guil-a:rgba(188,211,157,.07);--w2-guil-b:rgba(189,180,158,.06);--w2-fold:rgba(0,0,0,.32);--w2-stitch:rgba(188,211,157,.45);--w2-ink:#d9bf9a;--w2-cover:#4a6038;--w2-sign:var(--navy);--w2-sign-flap:#1a1812;--w2-cord:#bdb49e;--w2-eyelet:#463f30;--w2-stamp-m:#e3d5b0;--w2-stamp-paper:#ece4cf;--pin:var(--brand2);--air1:#8aa56b;--air2:#c7a888;--stamp-ink:#bcd39d;--v-b1:#5a7345;--v-b2:#86694c;--v-b3:#4a5e3a;--v-n1:#5a4636;--v-n2:#6a5340;--v-n3:#3a2c20;--v-sky0:#3d3a2c;--v-sky1:#26261c;--v-sky2:#14150f;--v-fog:#26251b;--v-hill:#3d4630;--v-route:#a3c27f;--plane:var(--accent);--band:var(--brand2)}
+/* Modo sencillo: mismos fondos lisos y contraste alto, con los tonos de la paleta */
+html[data-palette=matcha][data-acc=sencillo]{--card:#ffffff;--bg:#f6f2e7;--side:#e9eedb;--alt:#eef0df;--text:#2b2018;--muted:#4a3d30;--line:#6f6a4a;--paper:var(--card);--focus:var(--brand)}
+html[data-palette=matcha][data-theme=dark][data-acc=sencillo]{--bg:#1f1c16;--card:#2f2b21;--side:#25231a;--alt:#38342a;--paper:#2f2b21;--text:#f6f1e3;--muted:#e2dac6;--line:#a39b80;--focus:#ffd28a}
+/* Tintes y piezas que tenían el burdeos escrito a mano */
+html[data-palette=matcha] .avatar{background:color-mix(in srgb,var(--brand) 16%,#fff);color:var(--brand)}
+html[data-palette=matcha] .mini i{background:color-mix(in srgb,var(--brand) 20%,transparent)}
+html[data-palette=matcha] .authwrap{background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--brand) 33%,transparent),transparent 55%),var(--bg)}
+html[data-palette=matcha] .zone.on{fill:color-mix(in srgb,var(--brand) 27%,transparent)}
+html[data-palette=matcha] .sg{background:var(--navy)}
+html[data-palette=matcha] .bd{border-color:var(--brand)}
+html[data-palette=matcha] .bd b{color:var(--brand)}
+html[data-palette=matcha] .steps button[aria-current=step]{background:color-mix(in srgb,var(--brand) 20%,transparent)}
+html[data-palette=matcha] .phone{box-shadow:0 30px 70px #000a,0 0 70px color-mix(in srgb,var(--brand) 40%,transparent)}
+html[data-palette=matcha] .rt{background:linear-gradient(90deg,color-mix(in srgb,var(--brand2) 0%,transparent),color-mix(in srgb,var(--brand2) 90%,transparent) 12%,color-mix(in srgb,var(--brand2) 90%,transparent) 88%,color-mix(in srgb,var(--brand2) 0%,transparent))}
+html[data-palette=matcha] .pin3{background:var(--brand2)}
+html[data-palette=matcha] .svbk{background:color-mix(in srgb,var(--brand2) 87%,transparent)}
+html[data-palette=matcha] .rad[aria-checked=true]{background:color-mix(in srgb,var(--brand) 13%,transparent)}
+html[data-palette=matcha] .nextf{box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 33%,transparent)}
+html[data-palette=matcha] .mp-arr,html[data-palette=matcha] .mp-go{background:var(--paper);color:var(--navy)}
+html[data-palette=matcha] .mp-arr{color:var(--navy)}
+html[data-palette=matcha][data-theme=dark] .mp-sign{background:color-mix(in srgb,var(--bg) 70%,#000);border-color:var(--line)}
+html[data-palette=matcha] #vp.v3-on{background:var(--v-fog)}
+html[data-palette=matcha][data-theme=dark] .tb-stamp{background:#3a362a}
+html[data-palette=matcha][data-theme=dark] .fno{--flap:#6d5642;--flap-ink:#fffaf0}
+html[data-palette=matcha][data-theme=dark]:not([data-acc=sencillo]) .fno{background:#3a3226}
+html[data-palette=matcha][data-theme=dark] .fno .fno-t.is-sel{background:#fffaf0;color:#3a2e25}
+html[data-palette=matcha][data-theme=dark] .w3-code .fno-t{background:#6d5642;color:#fffaf0}
+/* Perfil: tarjeta de viajero, mapamundi y logros */
+html[data-palette=matcha]:not([data-acc=sencillo]) .pf{--pf-edge:#fffaf0;--pf-land:#e7e1c9;--pf-stroke:#bfb691;--pf-on:var(--brand);--pf-rt:var(--brand2)}
+html[data-palette=matcha][data-theme=dark]:not([data-acc=sencillo]) .pf{--pf-edge:#e9e3cf;--pf-land:#3a3a2c;--pf-stroke:#574f3d;--pf-on:#86a36a;--pf-rt:#bcd39d}
+html[data-palette=matcha]:not([data-acc=sencillo]) .pf .prof{--c1:#62794a;--c2:#475a35}
+html[data-palette=matcha]:not([data-acc=sencillo]) .pf .prof[data-tier="1"]{--c1:#8a6d50;--c2:#5e4530}
+html[data-palette=matcha]:not([data-acc=sencillo]) .pf .prof[data-tier="2"]{--c1:#6d5340;--c2:#43301f}
+html[data-palette=matcha]:not([data-acc=sencillo]) .pf .prof[data-tier="3"]{--c1:#51694a;--c2:#2b3f27}
+html[data-palette=matcha]:not([data-acc=sencillo]) .pf .prof[data-tier="4"]{--c1:#3d2f24;--c2:#1a130e}
+html[data-palette=matcha][data-theme=dark]:not([data-acc=sencillo]) .pf #myMap2 button[aria-pressed=true]{background:var(--brand2);border-color:var(--brand2)}
+html[data-palette=matcha]:not([data-acc=sencillo]) .pf .ac.ok{--s-bg:var(--brand2)}
+html[data-palette=matcha]:not([data-acc=sencillo]) .pf .ac.ok:nth-child(3n+2){--s-bg:var(--navy)}
+html[data-palette=matcha]:not([data-acc=sencillo]) .pf .ac.ok:nth-child(3n){--s-bg:#e6ecd0;--s-ink:#4f6a3c;outline-color:#4f6a3c}
+
+/* ---------- Selector de colores (Configuración) ---------- */
+.pal-rg{display:flex;flex-wrap:wrap;gap:1.4rem 1.8rem;margin-top:.9rem}
+.pal{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.55rem;min-width:5.5rem;text-align:center;font-weight:700;font-size:.9rem;color:var(--text);border-radius:1rem;padding:.3rem}
+.pal small{display:block;font-weight:500;font-size:.74rem;color:var(--muted);max-width:8rem;line-height:1.25}
+.pal-dot{position:relative;display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line),0 6px 14px -6px rgba(0,0,0,.45);transition:transform .15s ease,box-shadow .15s ease}
+.pal:hover .pal-dot{transform:scale(1.07)}
+.pal[aria-checked=true] .pal-dot{box-shadow:0 0 0 3px var(--accent),0 6px 14px -6px rgba(0,0,0,.45)}
+.pal[aria-checked=true] .pal-dot::after{content:'\2713';font-size:1.45rem;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.pal:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pal-dot[data-p=clasico]{background:linear-gradient(135deg,#5d0000 0 50%,#f6f0e2 50% 100%)}
+.pal-dot[data-p=sky]{background:linear-gradient(135deg,#2a7bbd 0 50%,#cfe8f8 50% 100%)}
+.pal-dot[data-p=matcha]{background:linear-gradient(135deg,#8a6a4c 0 50%,#a9c28a 50% 100%)}
+[data-acc=sencillo] .pal-dot{width:4.4rem;height:4.4rem}
+@media (prefers-reduced-motion:reduce){.pal-dot{transition:none}.pal:hover .pal-dot{transform:none}}

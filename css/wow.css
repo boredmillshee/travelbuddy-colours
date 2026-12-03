@@ -1,0 +1,289 @@
+/* =====================================================================
+   TravelBuddy · capa «wow» (tarea 15). Se carga DESPUÉS de styles.css.
+   Quitar el <link> de este archivo (y el <script> de js/wow.js) en
+   index.html devuelve la app exactamente a su aspecto anterior.
+   Idea: un único objeto memorable, la tarjeta de embarque; todo lo demás, calma.
+   Solo usa los colores de marca de styles.css y tonos derivados de ellos.
+   ===================================================================== */
+
+/* ---------- 1. Variables (tonos derivados de la marca) ---------- */
+:root{
+  --alt:#efe6d2;            /* ya se usaba en styles.css sin estar definida (.hint, .gh, .chatnote) */
+  --sec:var(--navy);        /* ídem (.ih, .igate, .itab) */
+  --paper:#fffcf5;          /* papel de la tarjeta: crema más claro que --card */
+  --stub:#f9f2e3;           /* talón: un punto más tostado que el papel */
+  --perf:#c2b08c;           /* puntos del perforado: --line oscurecido */
+  --dash:#cdbd9c;           /* tramo de ruta pendiente */
+  --hole:var(--bg);         /* color de las muescas = el fondo que hay detrás de la tarjeta */
+  --band:var(--brand);      /* franja superior de la tarjeta */
+  --flap:var(--navy);       /* fichas del panel de salidas */
+  --flap-ink:#f6f0e2;
+  --flap-seam:rgba(10,16,34,.55);
+  --plane:var(--brand);
+  --lift:0 1px 0 rgba(93,0,0,.10),0 18px 34px -18px rgba(34,48,82,.45); /* sombra: SOLO la tarjeta */
+  --r-pass:.85rem;--r-card:.8rem;--r-tile:.7rem;
+}
+[data-theme=dark]{
+  --alt:#1a2744;
+  --paper:#1a2849;--stub:#16223f;--perf:#3a4c74;--dash:#3a4c74;--band:var(--brand2);
+  --flap:#0a1022;--flap-ink:#f3ecdf;--flap-seam:rgba(255,255,255,.10);
+  --plane:var(--accent);
+  --lift:0 1px 0 rgba(240,168,168,.10),0 18px 34px -18px rgba(0,0,0,.75);
+}
+
+/* Texto solo para lector de pantalla. El .sr de styles.css (left:-999px) asoma si su contenedor está posicionado. */
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* styles.css usa margin:auto y centra Inicio en vertical (hueco arriba). La vista móvil mantiene su margin:0. */
+.main{margin:0 auto}
+
+/* ---------- 2. Calma: fuera animaciones de entrada y elevaciones al pasar el ratón ---------- */
+[data-page].in>*,body.mview [data-page].in>*{animation:none}
+.panel:hover,.mini:hover,.com:hover{transform:none}
+
+/* ---------- 3. Tipografía y barra superior ---------- */
+.kicker{display:none}                                   /* etiqueta en mayúsculas sobre el saludo */
+.bar h1{font-size:1.95rem;letter-spacing:-.02em;line-height:1.15}
+.bar p{margin-top:.2rem}
+.sub{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
+.panel h3{letter-spacing:-.005em}
+.sq{border-color:transparent;background:transparent;border-radius:.8rem}
+.sq:hover{background:var(--card);border-color:var(--line)}
+.avatar{background:var(--card);border:1px solid var(--line);color:var(--brand)}
+[data-theme=dark] .avatar{color:var(--accent)}
+body.mview .bar h1{font-size:1.3rem}
+
+/* ---------- 4. Menú lateral (PC) y barra inferior (vista móvil) ----------
+   :not(.spot): el tutorial ilumina el botón del menú que, además, está activo (.on). Estas reglas tienen más
+   especificidad que .spot.spot de styles.css y, con movimiento reducido (sin la animación glow), le quitaban
+   el aro y el oscurecido. Excluyendo .spot, el tutorial se ve exactamente como sin la capa. */
+.side nav button{border-radius:.6rem;padding:.75rem .9rem}
+.side nav button.on:not(.spot){background:var(--card);color:var(--brand);font-weight:800;box-shadow:inset 3px 0 0 var(--brand),0 0 0 1px var(--line)}
+[data-theme=dark] .side nav button.on:not(.spot){color:var(--accent);box-shadow:inset 3px 0 0 var(--accent),0 0 0 1px var(--line)}
+.side nav button:hover:not(.on):not(.spot){background:color-mix(in srgb,var(--card) 60%,transparent);color:var(--text)}
+.sidecard{background:none;border:0;border-top:1px dashed var(--perf);border-radius:0;padding:1rem .2rem 0}
+.sidecard .big{display:none}
+body.mview .side nav button.on:not(.spot){box-shadow:none;background:none}
+body.mview .side{box-shadow:0 10px 26px -10px rgba(34,48,82,.5)}
+body.mview .side nav button.on:not(.spot) .nl{font-weight:800}
+
+/* ---------- 5. Tarjeta de embarque: componente .bp ----------
+   Marcado (lo genera js/wow.js): section.bp > header.bp-band + section.bp-main + footer.bp-stub.
+   Sin <div> ni <b> a propósito: styles.css ya estiliza ".ficha div", ".ficha b" y ".nextf b".
+   Por defecto se apila (móvil); con container queries pasa a horizontal en contenedores anchos. */
+#nextF,#ficha,#heroBox .hero-img{container:bp/inline-size}
+.bp{position:relative;display:grid;grid-template-columns:1fr;grid-template-areas:"band" "main" "stub";
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-pass);box-shadow:var(--lift);
+  --n:.8rem;                         /* radio de las muescas */
+  --stub-w:15rem;                    /* ancho del talón en horizontal */
+  --cs:clamp(2.1rem,10cqi,3.3rem)}   /* tamaño de los códigos IATA (y alto de la ruta) */
+.bp--lg{--stub-w:16.5rem;--cs:clamp(2.3rem,11cqi,3.9rem)}  /* tarjeta grande de Mi viaje */
+/* franja superior */
+.bp-band{grid-area:band;display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  background:var(--band);color:#fff;padding:.65rem 1.2rem;border-radius:calc(var(--r-pass) - 1px) calc(var(--r-pass) - 1px) 0 0}
+/* la franja tapa el borde claro de la tarjeta (arriba y a los lados): burdeos de canto a canto, sin filo beis */
+.bp:not(.bp--ghost)>.bp-band{margin:-1px -1px 0;border-radius:var(--r-pass) var(--r-pass) 0 0}
+/* flex con column-gap: si el código del vuelo baja de línea, no arrastra sangría (antes era un margin-left) */
+.bp .bp-t{margin:0;font-size:.9rem;font-weight:600;line-height:1.3;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.35rem}
+.bp-t strong{font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.bp-st{flex:none;font-size:.78rem;font-weight:800;padding:.18rem .65rem;border-radius:2rem;background:rgba(255,255,255,.16);color:#fff}
+.bp-st[data-bp-st=warn]{background:#fff;color:var(--brand)}
+/* cuerpo: ruta y datos */
+.bp-main{grid-area:main;padding:1.1rem 1.2rem 1.2rem;display:grid;gap:1.1rem;min-width:0}
+.bp-route{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:.9rem;margin:0}
+.bp-c{display:grid;gap:.05rem;min-width:0}
+.bp-c:last-child{text-align:right}
+.bp-code{font-size:var(--cs);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--text)}
+.bp-city{font-size:.85rem;color:var(--muted);font-weight:600}
+.bp-line{position:relative;height:var(--cs);--p:.04}       /* --p: posición del avión (0 a 1) */
+.bp-line::before,.bp-line::after{content:'';position:absolute;left:0;top:50%;height:2px;transform:translateY(-50%)}
+.bp-line::before{right:0;background:repeating-linear-gradient(90deg,var(--dash) 0 6px,transparent 6px 11px)}
+.bp-line::after{width:calc(var(--p) * 100%);background:var(--plane);border-radius:2px}
+.bp-plane{position:absolute;top:50%;left:calc(var(--p) * 100%);width:1.55rem;height:1.55rem;fill:var(--plane);
+  transform:translate(-50%,-50%) rotate(90deg);background:var(--paper);border-radius:50%;padding:.1rem}
+.bp-dur{position:absolute;left:50%;top:calc(50% + .55rem);transform:translateX(-50%);font-size:.75rem;color:var(--muted);white-space:nowrap;font-weight:600}
+/* pares dt/dd en rejilla por columnas: 2×2 apilado, 4 en fila si hay sitio */
+.bp-data{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem;margin:0 0 -.8rem}
+.bp-data dt{font-size:.75rem;font-weight:600;color:var(--muted);margin:0 0 .25rem}
+.bp-data dd{margin:0 0 .8rem;font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3;min-width:0}
+.bp-data--sub{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding-top:.9rem;grid-template-rows:auto auto;grid-auto-columns:minmax(0,1fr)}
+.bp-data--sub dd{font-size:.98rem;font-weight:600}
+.bp-nw{white-space:nowrap}                  /* «A320-200», «≈ 1.050 km»: no se parten por el guion ni por el espacio */
+/* talón */
+.bp-stub{grid-area:stub;position:relative;background:var(--stub);padding:1.1rem 1.2rem 1.2rem;display:grid;align-content:center;gap:.55rem;
+  border-radius:0 0 calc(var(--r-pass) - 1px) calc(var(--r-pass) - 1px)}
+.bp-k{display:block;font-size:.8rem;font-weight:600;color:var(--muted)}
+.bp-pax,.bp-count{margin:0}
+.bp-clock{display:block;width:fit-content;font-size:1.7rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--text)}
+.bp-clock small{font-size:.55em;font-weight:600;color:var(--muted);letter-spacing:0;display:inline-block;min-width:2.6em}
+.bp-name{font-size:1.05rem;font-weight:800}
+/* apilada (móvil): botón a su medida y a la izquierda, para que el botón flotante de Buddy (abajo a la derecha)
+   no lo tape nunca, esté donde esté la tarjeta al hacer scroll; en horizontal ocupa el ancho del talón */
+.bp-stub .btn{justify-self:start;width:auto;padding-inline:1.4rem;margin-top:.3rem}
+.bp-code128{height:2.6rem;margin-top:.4rem;border-radius:2px;opacity:.75;
+  background:repeating-linear-gradient(90deg,var(--text) 0 2px,transparent 2px 4px,var(--text) 4px 5px,transparent 5px 8px,var(--text) 8px 11px,transparent 11px 12px,var(--text) 12px 13px,transparent 13px 16px)}
+/* Perforado y muescas, versión apilada: línea horizontal en el borde superior del talón,
+   con una muesca a cada lado (pintadas del color del fondo y con el arco del borde de la tarjeta) */
+.bp-stub::before{content:'';position:absolute;left:var(--n);right:var(--n);top:-1.5px;height:3px;
+  background:radial-gradient(circle,var(--perf) 1.25px,transparent 1.6px) 0 50%/9px 3px repeat-x}
+.bp-stub::after{content:'';position:absolute;left:-1px;right:-1px;top:calc(var(--n) * -1);height:calc(var(--n) * 2);pointer-events:none;
+  background:radial-gradient(circle at 0 50%,var(--hole) calc(var(--n) - 1px),var(--line) calc(var(--n) - 1px),var(--line) var(--n),transparent calc(var(--n) + .5px)),
+             radial-gradient(circle at 100% 50%,var(--hole) calc(var(--n) - 1px),var(--line) calc(var(--n) - 1px),var(--line) var(--n),transparent calc(var(--n) + .5px))}
+/* Versión horizontal (PC): talón a la derecha; la franja cruza toda la tarjeta */
+@container bp (min-width:40rem){
+  .bp{grid-template-columns:minmax(0,1fr) var(--stub-w);grid-template-areas:"band band" "main stub"}
+  .bp-main{padding:1.3rem 1.6rem 1.5rem}
+  .bp-band{padding:.7rem 1.6rem}
+  .bp-stub{border-radius:0 0 calc(var(--r-pass) - 1px) 0;padding:1.3rem 1.4rem 1.5rem}
+  .bp-stub .btn{justify-self:stretch;width:100%}
+  /* perforado vertical: borde izquierdo del talón, SOLO por debajo de la franja (no pinta puntos sobre el burdeos) */
+  .bp-stub::before{left:-1.5px;right:auto;top:.45rem;bottom:calc(var(--n) + .2rem);width:3px;height:auto;
+    background:radial-gradient(circle,var(--perf) 1.25px,transparent 1.6px) 50% 0/3px 9px repeat-y}
+  .bp-stub::after{content:none}
+  /* muescas: la de arriba es un bocado limpio en la franja (sin el aro claro del borde, que sobre el burdeos
+     parecía una pieza pegada); la de abajo, sobre el papel, conserva el aro del borde de la tarjeta */
+  .bp::after{content:'';position:absolute;z-index:1;left:calc(100% - var(--stub-w) - var(--n));width:calc(var(--n) * 2);top:-1px;bottom:-1px;pointer-events:none;
+    background:radial-gradient(circle at 50% 0,var(--hole) calc(var(--n) - .5px),transparent var(--n)),
+               radial-gradient(circle at 50% 100%,var(--hole) calc(var(--n) - 1px),var(--line) calc(var(--n) - 1px),var(--line) var(--n),transparent calc(var(--n) + .5px))}
+}
+@container bp (min-width:52rem){
+  .bp-data{grid-template-rows:auto auto;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:0}
+  .bp-data dd{margin-bottom:0}
+}
+
+/* ---------- 6. Panel de salidas: fichas split-flap ---------- */
+.flaps{display:inline-flex;gap:3px;vertical-align:middle;font-size:min(1.45rem,6.4cqi)}
+.flap{position:relative;display:inline-block;width:1.08em;height:1.42em;line-height:1.42em;text-align:center;border-radius:.16em;
+  background:var(--flap);color:var(--flap-ink);font-weight:800;perspective:12em;overflow:hidden;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07)}
+.flap::after{content:'';position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:var(--flap-seam)} /* bisagra */
+/* hoja superior que se pliega al cambiar de carácter (la anima wow.js con WAAPI) */
+.flap i{position:absolute;left:0;right:0;top:0;height:50%;overflow:hidden;background:var(--flap);transform-origin:50% 100%;opacity:0;font-style:normal;pointer-events:none}
+.flap i::before{content:attr(data-c);display:block;height:1.42em;line-height:1.42em}
+.flap--sep{width:.42em;background:none;color:var(--text);box-shadow:none}
+.flap--sep::after{content:none}
+
+/* ---------- 7. Inicio: #nextF (con vuelo) y héroe con tarjeta fantasma (sin vuelo) ---------- */
+/* #nextF.nextf gana por ID a las reglas antiguas "body.mview .nextf…" de styles.css */
+#nextF.nextf{display:block;background:none;border:0;padding:0;box-shadow:none;margin:0 0 .4rem}
+#heroBox.hero{grid-template-columns:minmax(15rem,.75fr) minmax(0,1.5fr);gap:1.6rem;align-items:center;background:none;color:var(--text);min-height:0;overflow:visible;border-radius:0}
+#heroBox .hero-t{padding:0;gap:.8rem}
+body.mview #heroBox.hero{grid-template-columns:1fr;gap:1.1rem;margin-top:.6rem}
+@media(max-width:860px){#heroBox.hero{grid-template-columns:1fr}}
+#heroBox .chip,#heroBox .tag{display:none}
+#heroBox h2{font-size:clamp(1.7rem,3vw,2.35rem);letter-spacing:-.025em;line-height:1.1}
+#heroBox p{color:var(--muted)}
+#heroBox .row .btn.outline{background:var(--brand);border-color:var(--brand);color:#fff}  /* «Registrar mi vuelo» (wow.js lo pone primero en el DOM) */
+#heroBox .row .btn.white{background:transparent;color:var(--accent);border-color:var(--accent)}
+[data-theme=dark] #heroBox .row .btn.outline{border-color:var(--accent)}
+#heroBox .hero-img{background:none;animation:none;min-height:0}
+/* tarjeta fantasma: misma forma que la real, en blanco */
+.bp--ghost{background:color-mix(in srgb,var(--paper) 55%,transparent);border-style:dashed;box-shadow:none}
+.bp--ghost .bp-band{background:color-mix(in srgb,var(--line) 55%,transparent);color:var(--muted)}
+.bp--ghost .bp-st{background:transparent;color:var(--muted);border:1px dashed currentColor}
+.bp--ghost .bp-code,.bp--ghost dd{color:var(--dash)}
+.bp--ghost .bp-line::after{display:none}
+.bp--ghost .bp-plane{fill:var(--dash);background:transparent}
+.bp--ghost .flap{background:color-mix(in srgb,var(--dash) 38%,transparent);box-shadow:none}
+.bp--ghost .flap::after{background:color-mix(in srgb,var(--dash) 80%,transparent)}
+.bp--ghost .flap--sep{background:none;color:var(--dash)}
+.bp--ghost .bp-stub{background:transparent}
+.bp--ghost .bp-stub p{margin:0;font-weight:600;color:var(--muted);font-size:.9rem;line-height:1.45}
+/* Explora: accesos secundarios y planos (la tarjeta de embarque es lo único con sombra) */
+.cards4 .mini{background:transparent;border-radius:var(--r-card);gap:.35rem}
+.cards4 .mini:hover{border-color:var(--accent);background:var(--card)}
+.mini i{background:transparent;border:1.5px solid var(--brand);color:var(--brand);width:2.4rem;height:2.4rem;border-radius:.65rem}
+[data-theme=dark] .mini i{border-color:var(--accent);color:var(--accent)}
+.mini em{display:none}
+.mini b{font-size:1rem}
+body.mview .mini i{width:2.9rem;height:2.9rem}
+body.mview .cards4 .mini{background:var(--card)}
+
+/* ---------- 8. Mi viaje: ficha = tarjeta grande; seguimiento = ruta de vuelo ---------- */
+#flightOut>article.panel:first-child{background:none;border:0;padding:0;margin-bottom:.9rem}
+#ficha.ficha{display:block}
+#ficha .advx{display:none}
+[data-acc=avanzado] #ficha .advx{display:block}
+#detBtn{margin-top:.9rem}
+#det.ficha{margin-top:.6rem}
+#det div{background:none;border:0;border-top:1px dashed var(--perf);border-radius:0;padding:.55rem .1rem}
+#flightOut .cards2{grid-template-columns:1fr}
+#flightOut .cards2>.panel{container-type:inline-size}
+/* seguimiento: vertical por defecto (móvil) y horizontal en paneles anchos; el avión marca la fase actual */
+#timeline{list-style:none;margin:1rem 0 1.1rem;padding:0;border:0;display:grid}
+#timeline li{position:relative;padding:.1rem 0 1.15rem 2.6rem;min-height:2.3rem;color:var(--muted);font-weight:600}
+#timeline li::before{content:'';position:absolute;left:.55rem;top:.25rem;width:.9rem;height:.9rem;border-radius:50%;box-sizing:border-box;background:var(--card);border:2px solid var(--dash);box-shadow:none}
+#timeline li::after{content:'';position:absolute;left:calc(1rem - 1px);top:1.3rem;bottom:-.1rem;border-left:2px dashed var(--dash)}
+#timeline li:last-child::after{content:none}
+#timeline li.done{color:var(--text)}
+#timeline li.done::before{background:var(--plane);border-color:var(--plane)}
+#timeline li.done::after{border-left-style:solid;border-color:var(--plane)}
+#timeline li.now{color:var(--text);font-weight:800}
+#timeline li.now::before{left:.2rem;top:-.15rem;width:1.6rem;height:1.6rem;border:0;border-radius:0;background:var(--plane);transform:rotate(180deg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:tbArrive .45s cubic-bezier(.2,.7,.2,1) both}   /* el avión «llega» al cambiar de fase */
+@keyframes tbArrive{from{opacity:0;translate:-.6rem 0}}
+@container (min-width:34rem){
+  #timeline{grid-template-columns:repeat(5,minmax(0,1fr));margin:1.3rem 0 1.4rem}
+  #timeline li{padding:2.5rem .3rem 0;text-align:center;min-height:0;font-size:.92rem;line-height:1.3}
+  #timeline li::before{left:50%;top:.75rem;transform:translateX(-50%)}
+  #timeline li::after{left:calc(50% + .75rem);right:calc(-50% + .75rem);top:calc(.75rem + .45rem - 1px);bottom:auto;border-left:0;border-top:2px dashed var(--dash)}
+  #timeline li.done::after{border-top-style:solid;border-color:var(--plane)}
+  #timeline li.now::before{left:50%;top:.35rem;width:1.75rem;height:1.75rem;transform:translateX(-50%) rotate(90deg)}
+}
+.famsg{border-left:3px solid var(--plane);background:var(--alt);border-radius:0 .5rem .5rem 0}
+
+/* ---------- 9. Resto de pantallas: cambios contenidos (mismos id y clases) ---------- */
+.panel{border-radius:var(--r-card)}
+.gsteps{border-left:2px dashed var(--dash)}                       /* Guía: «En el aeropuerto» como una ruta */
+.gh{background:var(--card)}
+.ring{background:conic-gradient(var(--plane) calc(var(--p) * 1%),var(--alt) 0)}
+.stats div{background:transparent;border-radius:var(--r-tile)}
+.stats b{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stabs{background:var(--alt);padding:.25rem;border-radius:.8rem;gap:.25rem}  /* Social: control segmentado */
+.stabs button{border:0;border-radius:.6rem}
+.stabs [aria-selected=false]{background:transparent}
+.post{border-radius:var(--r-card)}
+.ac.ok{border:1px solid var(--line);box-shadow:inset 3px 0 0 var(--plane)}  /* Perfil: logros */
+.ac.lock{border:1px dashed var(--line);background:transparent;opacity:1}
+.ac.lock h4,.ac.lock .ic{opacity:.7}
+#info div:first-child b{font-variant-numeric:tabular-nums;background:var(--flap);color:var(--flap-ink);border-radius:.25rem;padding:0 .35rem;letter-spacing:.04em} /* Mapa: puerta como ficha */
+.infobar b{font-variant-numeric:tabular-nums}
+.chatfab{border-color:transparent;box-shadow:0 10px 24px -8px rgba(93,0,0,.55)}
+[data-theme=dark] .chatfab{border-color:var(--accent)}
+
+/* ---------- 10. Acceso: la foto de marca y un talón perforado ---------- */
+.authwrap{background:linear-gradient(180deg,rgba(13,20,39,.25),rgba(13,20,39,.65)),url(../assets/hero.jpg) center 35%/cover,var(--bg)}
+/* aquí las muescas sí son agujeros reales (mask) para dejar ver la foto; --y en rem para que escale con el modo sencillo */
+.authbox{position:relative;border:0;border-radius:var(--r-pass);background:var(--paper);animation:none;--n:.8rem;--y:calc(1.8rem + 3.6rem + 1.1rem);
+  -webkit-mask:radial-gradient(circle var(--n) at 0 var(--y),#0000 97%,#000),radial-gradient(circle var(--n) at 100% var(--y),#0000 97%,#000);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.authbox .brand{padding-bottom:1.1rem;margin:-.2rem 0 0}
+.authbox::before{content:'';position:absolute;left:calc(var(--n) + 4px);right:calc(var(--n) + 4px);top:calc(var(--y) - 1.5px);height:3px;
+  background:radial-gradient(circle,var(--perf) 1.25px,transparent 1.6px) 0 50%/9px 3px repeat-x}
+.authbox h1{margin-top:1.4rem;letter-spacing:-.02em}
+
+/* ---------- 11. Modos: sencillo, movimiento reducido y colores forzados ---------- */
+[data-acc=sencillo] .bp-code128,[data-acc=sencillo] .bp-dur{display:none}
+[data-acc=sencillo] .bp-data dt{font-size:.85rem;color:var(--text)}
+[data-acc=sencillo] .bp-clock small{display:none}
+[data-acc=sencillo] #timeline li.now::before{animation:none}
+/* Tarjeta apilada (móvil), sobre todo en modo sencillo: la letra grande alarga la tarjeta y el botón quedaba debajo de
+   Buddy y de la barra inferior en la primera vista. Se compactan los márgenes (no el texto) y el botón
+   vuelve a su medida, a la izquierda, lejos del botón flotante de Buddy. */
+@container bp (max-width:39.99rem){
+  [data-acc=sencillo] .bp-band{padding-block:.5rem}
+  [data-acc=sencillo] .bp-main{padding-block:.8rem .85rem;gap:.6rem}
+  [data-acc=sencillo] .bp-data dd{margin-bottom:.3rem}
+  [data-acc=sencillo] .bp-stub{padding-block:.75rem .8rem;gap:.25rem}
+  [data-acc=sencillo] .bp-stub .btn{margin-top:.15rem}
+  /* «body.mview .nextf .btn{width:100%}» de styles.css estiraba el botón por debajo de Buddy: con #nextF gana
+     y el botón queda a su medida, a la izquierda, en todos los modos de la tarjeta apilada */
+  #nextF .bp-stub .btn{width:auto;justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){#timeline li.now::before{animation:none}}
+@media(forced-colors:active){
+  .bp{border:2px solid CanvasText}
+  .flap{border:1px solid CanvasText}
+  #timeline li.now::before,.bp-line::after{background:CanvasText}
+}
